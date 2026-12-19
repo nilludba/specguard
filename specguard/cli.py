@@ -17,6 +17,8 @@ def main(argv=None) -> None:
     s = sub.add_parser("extract", help="read a datasheet PDF into the database")
     s.add_argument("pdf")
     s.add_argument("--part", required=True, help="part number, e.g. BSC014N06NS")
+    s.add_argument("--llm", action="store_true",
+                   help="use an LLM for pages the rules cannot read (needs ANTHROPIC_API_KEY)")
 
     s = sub.add_parser("query", help="show stored limits for a symbol")
     s.add_argument("symbol")
@@ -43,6 +45,9 @@ def main(argv=None) -> None:
     con = db.connect(args.db)
     if args.cmd == "extract":
         params = extract(args.pdf, args.part)
+        if args.llm:
+            from .llm import llm_fallback
+            params += llm_fallback(args.pdf, args.part, params)
         db.save(con, args.part, params)
         review = [p for p in params if p.issues]
         print(f"{len(params)} parameters stored, {len(review)} need review")
