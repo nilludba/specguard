@@ -53,3 +53,12 @@ def test_check(con):
     assert check_row(con, "TEST1", "RDS(on)", "1.5", "mΩ", "VGS=10 V").verdict == "FAIL"
     assert check_row(con, "TEST1", "RDS(on)", "1500", "µΩ", "VGS=6 V").verdict == "PASS"
     assert check_row(con, "TEST1", "Nope", "1", "V").verdict == "NO_SPEC"
+
+
+def test_select_uses_worst_case(con):
+    from specguard.select import parse_constraint, select
+    assert [f["part"] for f in select(con, ["VGS(th)>=2V", "RDS(on)<=1.5mΩ"])] == ["TEST1"]
+    assert select(con, ["RDS(on)<=1mΩ"]) == []      # max is 1.45 mΩ; typ 1.2 must not count
+    assert select(con, ["VGS(th)>=2A"]) == []       # wrong unit never matches
+    with pytest.raises(ValueError):
+        parse_constraint("RDS(on) about 3")
