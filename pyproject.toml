@@ -1,0 +1,19 @@
+[project]
+name = "specguard"
+version = "0.1.0"
+description = "Extract limits from semiconductor datasheets, verify them, and check measurements against them"
+requires-python = ">=3.10"
+dependencies = ["pdfplumber>=0.11"]
+
+[project.optional-dependencies]
+dev = ["pytest", "reportlab"]
+
+[project.scripts]
+specguard = "specguard.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["specguard"]
