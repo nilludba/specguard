@@ -1,0 +1,118 @@
+# Architecture
+
+## 1. Pipeline
+
+```
+PDF ──► extract.py ──► verify.py ──► db.py (SQLite) ──► check.py ──► report
+                                          ▲
+                              measurements.csv
+evaluate.py: compares extract.py output with hand-labeled gold data
+cli.py: the only entry point users touch
+```
+
+Each step is a plain function with one input and one output. This makes each step
+testable on its own and easy to replace (e.g. a different extractor for TI layouts).
+
+| File | Input | Output | Responsibility |
+|---|---|---|---|
+| `units.py` | `"‑20"`, `"mΩ"` | `-20.0`, `("Ω", 1e-3)` | parse numbers and units |
+| `extract.py` | PDF path | `list[Parameter]` | find tables, split rows, rebuild conditions |
+| `verify.py` | `Parameter` | same, with `issues` | sanity checks |
+| `db.py` | `list[Parameter]` | rows in SQLite | store, query |
+| `check.py` | CSV + DB | `list[Result]` | compare values with limits |
+| `evaluate.py` | predictions + gold | precision/recall | measure quality |
+
+## 2. Data model
+
+One row = one limit under one set of test conditions.
+
+```
+parameters(id, part, page, name, symbol, min, typ, max, unit, base_unit,
+           conditions, status, issues)
+```
+
+- `min/typ/max` are in **SI base units**. 1.45 mΩ and 1450 µΩ are the same number,
+  so comparisons and SQL range queries work across datasheets.
+- `unit` keeps what the datasheet printed, for display and debugging.
+- `page` + `conditions` = **provenance**: every number can be traced back to where
+  it came from. An engineer will not trust a number they cannot check.
+- `status` is `verified` or `needs_review`; `issues` says why (JSON list).
+- Indexes on `symbol` and `part`, because every query filters on those.
+
+## 3. Key decisions (and the alternatives)
+
+**Rule-based extraction first, LLM later.**
+Rules are deterministic (same input, same output), free, fast, and their failures
+are explainable. An LLM is better on messy layouts but can invent a number that
+looks right. Plan: rules first; LLM only as a fallback, and its output must pass the
+same `verify.py` checks and the same benchmark.
+
+**"Not sure" is a valid answer.**
+The most dangerous error is a wrong value marked as correct, so `evaluate.py`
+reports `verified_but_wrong` separately. Lower recall is acceptable; a wrong
+"verified" value is not.
+
+**SQLite, not PostgreSQL (for now).**
+One file, zero setup, ships with Python, full SQL, transactions. Enough for one user
+and thousands of datasheets. Switch to PostgreSQL when several users write at the
+same time (SQLite allows one writer at a time) or when it becomes a web service.
+
+**Idempotent import.**
+`db.save` deletes the part's old rows and inserts the new ones in **one transaction**.
+Importing the same PDF twice gives the same database, and a crash halfway leaves the
+old data untouched (atomicity).
+
+**PDFs are not in git.**
+They are copyrighted. `data/datasheets.txt` lists the URLs; `scripts/fetch.py`
+downloads them. Gold labels (just numbers) are committed.
+
+## 4. What the real datasheet taught us
+
+Found while running on Infineon BSC014N06NS, each now handled in code:
+
+1. **Subscripts.** `V_GS` is stored as a big `V` and a smaller `GS` a few points
+   lower. Plain text extraction gives `"V =0 V\nGS"`. `text_with_subscripts()`
+   attaches small characters to the line above and sorts by x position.
+2. **Several values in one cell.** `IDSS typ "0.5\n10"` means 0.5 µA at 25 °C and
+   10 µA at 125 °C. One table row becomes two `Parameter`s, paired with the matching
+   condition line. If the counts do not match, the row is marked `needs_review`.
+3. **One character, two meanings.** Infineon uses U+2011 (non-breaking hyphen) both
+   for "no value" (`‑`) and as a minus sign (`‑20`).
+4. **Name and conditions outside the table.** Infineon draws lines only around
+   Symbol…Unit. The extractor crops the page left and right of each row.
+5. **µ vs μ.** The micro sign (U+00B5) and Greek mu (U+03BC) look the same; both map to 1e-6.
+
+## 5. Scaling it up (system design)
+
+Today: a CLI on one laptop. If Infineon wanted this as an internal service for
+10,000 datasheets and 200 engineers:
+
+```
+            ┌────────────┐   upload    ┌───────────────┐
+ Engineer ─►│ Web UI/API │────────────►│ Object storage│  (PDFs, by SHA-256)
+            │ (FastAPI)  │             └───────────────┘
+            └─────┬──────┘
+                  │ job id
+                  ▼
+            ┌────────────┐  pull   ┌───────────────────┐
+            │  Queue     │────────►│ Extraction workers│ ×N (CPU-bound)
+            │ (Redis/RMQ)│         └─────────┬─────────┘
+            └────────────┘                   │ write
+                                             ▼
+                                     ┌──────────────┐
+                                     │ PostgreSQL   │◄── check / query API
+                                     └──────────────┘
+```
+
+- **Why a queue?** Extraction takes seconds per PDF. The API answers at once with a
+  job id; workers process in the background. If a worker crashes, the job goes back
+  to the queue (at-least-once delivery). That is safe only because import is
+  idempotent.
+- **Deduplication:** the PDF's SHA-256 is its key. The same PDF uploaded twice is
+  processed once (and a cached LLM answer is reused).
+- **Scaling:** workers are stateless, so add more machines (horizontal scaling).
+  Python's GIL limits threads on CPU work, so use processes or separate machines.
+- **Rough numbers:** 10,000 PDFs × ~3 s = 8.3 CPU-hours: one night on 4 workers.
+  ~50 limits per PDF → 500,000 rows: small for PostgreSQL with indexes.
+- **Review workflow:** `needs_review` rows go to a review screen; a human fix is
+  stored and also becomes new gold data for the benchmark.
