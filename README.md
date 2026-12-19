@@ -34,6 +34,13 @@ flowchart LR
    different datasheets can be compared with SQL.
 4. **Check** – a CSV of measured values is checked against the limits, including
    the right test condition. Every verdict links back to the datasheet page.
+5. **Select** – find parts that meet worst-case requirements, e.g. MOSFETs for a
+   robot motor driver: `V(BR)DSS ≥ 40 V` and `RDS(on) ≤ 3 mΩ`. Only guaranteed
+   min/max values count, never typical ones.
+
+Works on three manufacturer layouts: Infineon (name and conditions outside the
+table), ST (merged cells, footnote marks) and TI (no Symbol column, no vertical
+lines, so Min/Typ/Max are told apart by x position).
 
 ## Example
 
@@ -47,29 +54,51 @@ $ specguard check examples/measurements.csv
 | BSC014N06NS | RDS(on) | 1.38 mΩ | PASS      | [-inf, 0.00145] Ω @ VGS=10 V, ID=50 A (page 5) |
 | BSC014N06NS | RDS(on) | 2.4 mΩ  | FAIL      | [-inf, 0.0022] Ω @ VGS=6 V, ID=12.5 A (page 5) |
 | BSC014N06NS | IDSS    | 0.8 µA  | AMBIGUOUS | two limits (Tj=25 °C / 125 °C): say which      |
+
+$ specguard select 'V(BR)DSS>=40V' 'RDS(on)<=3mΩ'
+2 part(s) meet all constraints (worst case: guaranteed min/max)
+BSC014N06NS
+   V(BR)DSS>=40V        60 V @ VGS=0 V, ID=1 mA (p.5)
+   RDS(on)<=3mΩ         0.00145 Ω @ VGS=10 V, ID=50 A (p.5)
+CSD18540Q5B
+   V(BR)DSS>=40V        60 V @ VGS = 0 V, ID = 250 μA (p.3)
+   RDS(on)<=3mΩ         0.0022 Ω @ VGS = 10 V, ID = 28 A (p.3)
 ```
+(STL110N10F7 is excluded: its worst-case RDS(on) is 6 mΩ.)
 
 ## Accuracy (measured, not claimed)
 
 Extraction is scored against values labeled by hand (`data/gold/`):
 
-| Datasheet | Labeled params | Precision | Recall | Verified but wrong |
+| Datasheet | Labeled values | Precision | Recall | Verified but wrong |
 |---|---|---|---|---|
-| Infineon BSC014N06NS (page 5) | 19 | 1.00 | 1.00 | 0 |
+| Infineon BSC014N06NS (p. 5) | 19 | 1.00 | 1.00 | 0 |
+| ST STL110N10F7 (p. 2–3) | 35 | 1.00 | 0.97 | 0 |
+| TI CSD18540Q5B (p. 3) | 26 | 1.00 | 1.00 | 0 |
+| **Total** | **80** | **1.00** | **0.99** | **0** |
 
-This is one datasheet from one manufacturer, so the benchmark is still small.
-Growing it with TI and ST datasheets (different table layouts) is the next step.
+ST and TI labels come from sources independent of the PDF parser (TI's HTML
+datasheet, a separate PDF-to-markdown converter). The one miss is ST's `Tstg`, which
+shares a merged value cell with `TJ`.
+
+How we got here: the first version, built on Infineon only, extracted **0** values
+from the TI datasheet, and an early fix produced **13 wrong values marked
+verified**. Both are documented in [the log](docs/LEARNING_LOG.md). Three
+datasheets is still a small benchmark.
 
 ## Run it
 
 ```bash
-pip install -e ".[dev]"
+pip install -e ".[dev]"          # add ,gui and/or ,llm for the extras
 python scripts/fetch.py          # downloads the benchmark PDFs (not stored in git: copyright)
 pytest                           # unit tests + real-datasheet benchmark
 specguard extract data/pdfs/BSC014N06NS.pdf --part BSC014N06NS
 specguard query "RDS(on)"
 specguard check examples/measurements.csv
-specguard eval data/pdfs/BSC014N06NS.pdf data/gold/BSC014N06NS.json
+specguard select 'V(BR)DSS>=40V' 'RDS(on)<=3mΩ'
+specguard eval data/pdfs/CSD18540Q5B.pdf data/gold/CSD18540Q5B.json
+specguard extract some.pdf --part X --llm   # LLM fallback, needs ANTHROPIC_API_KEY
+streamlit run app.py                         # GUI
 ```
 
 ## Docs
@@ -79,7 +108,10 @@ specguard eval data/pdfs/BSC014N06NS.pdf data/gold/BSC014N06NS.json
 
 ## Roadmap
 
-- [ ] Benchmark: 10+ datasheets from Infineon, TI, ST
-- [ ] LLM fallback for tables the rule-based extractor cannot read; its output always goes through the same verify step
-- [ ] Part selection: "all MOSFETs with VDS ≥ 60 V and RDS(on) < 2 mΩ" for a robot motor driver
-- [ ] Desktop GUI
+- [x] Benchmark on Infineon, ST and TI layouts
+- [x] Part selection with worst-case limits
+- [x] Optional LLM fallback (grounded, always needs review)
+- [x] GUI (Streamlit)
+- [ ] Benchmark: 10+ datasheets, other device types (gate drivers, sensors)
+- [ ] Measure the LLM fallback on the benchmark (needs an API key)
+- [ ] TI absolute maximum ratings table (page 1, no Symbol header: currently skipped)

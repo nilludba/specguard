@@ -25,3 +25,28 @@ it and marks it `needs_review`, which is the intended behaviour.
    to the benchmark. Expect recall to drop: that is the useful result.
 2. Fix what breaks.
 3. Add the LLM fallback only for tables the rules cannot read.
+
+## 2026-12-19 – Day 1, evening: three manufacturers
+
+**Tested on ST STL110N10F7 and TI CSD18540Q5B.** Gold values for these came from
+sources independent of my parser (TI's HTML datasheet, a separate PDF converter),
+so the parser is not graded against itself.
+
+**What broke:**
+- TI: **0** parameters. No Symbol column, symbol and name in one cell, and no
+  vertical lines, so Min/Typ/Max merge into one cell.
+- ST: merged cells for unit/conditions, footnote marks in symbols, missing
+  °C/W unit, a single 'Value' column in the absolute maximum table.
+- After the first TI fix: **13 values marked verified were wrong**, because a lone
+  number in a merged cell was always read as Min. Exactly the error the benchmark
+  is built to catch. Fixed by always using x positions for merged cells.
+
+**Result:** 79/80 correct, 0 verified-but-wrong. The miss: ST `Tstg` shares a
+merged value cell with `TJ`.
+
+**Also added:** part selection (worst case), LLM fallback (grounded, never
+trusted alone, tested with a fake client, not yet measured), Streamlit GUI.
+
+**Known limits:** TI's absolute maximum table on page 1 has no Symbol header and
+is skipped (the LLM fallback flags that page). The fallback trigger also fires on
+some chart and drawing pages.

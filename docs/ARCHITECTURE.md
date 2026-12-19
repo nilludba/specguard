@@ -6,8 +6,10 @@
 PDF ──► extract.py ──► verify.py ──► db.py (SQLite) ──► check.py ──► report
                                           ▲
                               measurements.csv
+select.py: part selection on the stored limits (worst case)
+llm.py: optional fallback for pages the rules cannot read
 evaluate.py: compares extract.py output with hand-labeled gold data
-cli.py: the only entry point users touch
+cli.py / app.py: command line and GUI, both thin front ends over the same functions
 ```
 
 Each step is a plain function with one input and one output. This makes each step
@@ -20,6 +22,8 @@ testable on its own and easy to replace (e.g. a different extractor for TI layou
 | `verify.py` | `Parameter` | same, with `issues` | sanity checks |
 | `db.py` | `list[Parameter]` | rows in SQLite | store, query |
 | `check.py` | CSV + DB | `list[Result]` | compare values with limits |
+| `select.py` | constraints | qualifying parts | worst-case part selection |
+| `llm.py` | page text | `list[Parameter]` | fallback, grounded, always needs_review |
 | `evaluate.py` | predictions + gold | precision/recall | measure quality |
 
 ## 2. Data model
@@ -66,7 +70,14 @@ old data untouched (atomicity).
 They are copyrighted. `data/datasheets.txt` lists the URLs; `scripts/fetch.py`
 downloads them. Gold labels (just numbers) are committed.
 
-## 4. What the real datasheet taught us
+**Worst case in selection.** `>=` uses the guaranteed min and `<=` the guaranteed max.
+Typical values are what most chips do; a design must work for every chip.
+
+**LLM output is never trusted on its own.** Every number it returns must appear on
+the page (grounding check against invented values), and all LLM rows are stored as
+`needs_review`. Tests use a fake client, so they run without a key or network.
+
+## 4. What the real datasheets taught us
 
 Found while running on Infineon BSC014N06NS, each now handled in code:
 
@@ -81,6 +92,16 @@ Found while running on Infineon BSC014N06NS, each now handled in code:
 4. **Name and conditions outside the table.** Infineon draws lines only around
    Symbol…Unit. The extractor crops the page left and right of each row.
 5. **µ vs μ.** The micro sign (U+00B5) and Greek mu (U+03BC) look the same; both map to 1e-6.
+6. **ST: merged cells.** One unit or condition cell spans several rows. pdfplumber
+   returns `None` for the covered cells (an empty cell is `""`), so `None` means
+   "same as the row above" and those fields are carried down.
+7. **ST: footnote marks** like `VSD (1)` are stripped from symbols.
+8. **TI: no Symbol column.** Symbol and name share one cell (`BV Drain-to-source
+   voltage` with subscript `DSS`); the subscript-aware text gives `BVDSS ...`.
+9. **TI: no vertical lines.** pdfplumber cannot see column borders, so Min/Typ/Max
+   land in one cell. Each number goes to the nearest Min/Typ/Max header by x position.
+   A lone number (`1`) in such a cell was first read as Min, which made 13 wrong values
+   look verified. Rule now: merged value cell → always use positions.
 
 ## 5. Scaling it up (system design)
 
