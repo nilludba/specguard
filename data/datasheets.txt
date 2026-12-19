@@ -1,0 +1,3 @@
+# Datasheets used for the benchmark. PDFs are not committed (copyright);
+# download them into data/pdfs/ with: python scripts/fetch.py
+BSC014N06NS https://www.infineon.com/assets/row/public/documents/24/49/infineon-bsc014n06ns-datasheet-en.pdf

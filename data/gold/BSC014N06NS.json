@@ -1,0 +1,28 @@
+{
+  "part": "BSC014N06NS",
+  "source": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-bsc014n06ns-datasheet-en.pdf",
+  "pages": [5],
+  "pages_note": "Tables 4, 5, 6 on page 5: static, dynamic, gate charge",
+  "note": "Values copied by hand from the datasheet. null = '-' in the datasheet.",
+  "parameters": [
+    {"symbol": "V(BR)DSS", "unit": "V",  "min": 60,   "typ": null, "max": null},
+    {"symbol": "VGS(th)",  "unit": "V",  "min": 2.1,  "typ": 2.8,  "max": 3.3},
+    {"symbol": "IDSS",     "unit": "μA", "min": null, "typ": 0.5,  "max": 1},
+    {"symbol": "IDSS",     "unit": "μA", "min": null, "typ": 10,   "max": 100},
+    {"symbol": "IGSS",     "unit": "nA", "min": null, "typ": 10,   "max": 100},
+    {"symbol": "RDS(on)",  "unit": "mΩ", "min": null, "typ": 1.2,  "max": 1.45},
+    {"symbol": "RDS(on)",  "unit": "mΩ", "min": null, "typ": 1.6,  "max": 2.2},
+    {"symbol": "RG",       "unit": "Ω",  "min": null, "typ": 2,    "max": 3},
+    {"symbol": "gfs",      "unit": "S",  "min": 75,   "typ": 150,  "max": null},
+    {"symbol": "Ciss",     "unit": "pF", "min": null, "typ": 6500, "max": 8125},
+    {"symbol": "Coss",     "unit": "pF", "min": null, "typ": 1500, "max": 1875},
+    {"symbol": "Crss",     "unit": "pF", "min": null, "typ": 59,   "max": 118},
+    {"symbol": "td(on)",   "unit": "ns", "min": null, "typ": 23,   "max": null},
+    {"symbol": "tr",       "unit": "ns", "min": null, "typ": 10,   "max": null},
+    {"symbol": "td(off)",  "unit": "ns", "min": null, "typ": 43,   "max": null},
+    {"symbol": "tf",       "unit": "ns", "min": null, "typ": 11,   "max": null},
+    {"symbol": "Qgs",      "unit": "nC", "min": null, "typ": 28,   "max": null},
+    {"symbol": "Qg(th)",   "unit": "nC", "min": null, "typ": 18,   "max": null},
+    {"symbol": "Qgd",      "unit": "nC", "min": null, "typ": 16,   "max": 21}
+  ]
+}
