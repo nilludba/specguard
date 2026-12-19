@@ -8,6 +8,7 @@ dependencies = ["pdfplumber>=0.11"]
 [project.optional-dependencies]
 dev = ["pytest", "reportlab"]
 llm = ["anthropic"]
+gui = ["streamlit"]
 
 [project.scripts]
 specguard = "specguard.cli:main"
