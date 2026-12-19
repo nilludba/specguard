@@ -1,6 +1,13 @@
 import pytest
 
+from specguard.extract import _range_value
 from specguard.units import parse_number, parse_unit
+
+
+def test_absolute_max_value_column():
+    assert _range_value("\u00b120") == ("-20", "20")
+    assert _range_value("-55 to 175") == ("-55", "175")
+    assert _range_value("100") == (None, "100")
 
 
 def test_numbers():

@@ -1,3 +1,5 @@
 # Datasheets used for the benchmark. PDFs are not committed (copyright);
 # download them into data/pdfs/ with: python scripts/fetch.py
 BSC014N06NS https://www.infineon.com/assets/row/public/documents/24/49/infineon-bsc014n06ns-datasheet-en.pdf
+STL110N10F7 https://www.st.com/resource/en/datasheet/stl110n10f7.pdf
+CSD18540Q5B https://www.ti.com/lit/ds/symlink/csd18540q5b.pdf

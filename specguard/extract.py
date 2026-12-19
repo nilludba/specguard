@@ -25,23 +25,36 @@ HEADER_KEYWORDS = {
     "min": ("min",),
     "typ": ("typ",),
     "max": ("max",),
+    "value": ("value",),
     "unit": ("unit",),
-    "name": ("parameter", "characteristic"),
-    "conditions": ("condition", "note"),
+    "name": ("parameter", "characteristic", "thermal"),
+    "conditions": ("condition", "note", "test"),
 }
+VALUE_KEYS = ("min", "typ", "max")
 
 
 def _map_header(rows: list[list]) -> tuple[dict[str, int], int]:
     """Find which column holds what. Headers can span 2 rows
-    ('Values' on row 1, 'Min. Typ. Max.' on row 2). Returns (columns, header_row_count)."""
+    ('Values' on row 1, 'Min. Typ. Max.' on row 2). Returns (columns, header_row_count).
+
+    Accepted layouts:
+    - Symbol + Min/Typ/Max (Infineon, ST) or Symbol + Value (absolute maximum ratings)
+    - Parameter + Min/Typ/Max without a Symbol column (TI: symbol is inside the name cell)
+    """
     cols: dict[str, int] = {}
     for depth, row in enumerate(rows[:3]):
         for i, cell in enumerate(row):
             text = (cell or "").strip().lower()
             for key, words in HEADER_KEYWORDS.items():
-                if key not in cols and any(text.startswith(w) for w in words):
+                # 'Values' (plural) is a group title above Min/Typ/Max, not a Value column
+                match = text.rstrip(".") == "value" if key == "value" else text.startswith(words)
+                if key not in cols and match:
                     cols[key] = i
-        if {"symbol", "unit"} <= cols.keys() and cols.keys() & {"min", "typ", "max"}:
+        has_minmax = bool(cols.keys() & set(VALUE_KEYS))
+        if "unit" in cols and (("symbol" in cols and (has_minmax or "value" in cols))
+                               or ("name" in cols and has_minmax)):
+            if has_minmax:
+                cols.pop("value", None)  # 'Values' is just the group title above Min/Typ/Max
             return cols, depth + 1
     return {}, 0
 
@@ -80,6 +93,50 @@ def _split(cell) -> list[str]:
     return [v.strip() for v in (cell or "").split("\n") if v.strip()]
 
 
+def _cell_lines(page, table, row_idx, col) -> list[str]:
+    """Text of one table cell, with subscripts merged back (V + GS -> VGS)."""
+    bbox = table.rows[row_idx].cells[col]
+    return text_with_subscripts(page.crop(bbox).chars) if bbox else []
+
+
+def _range_value(text: str) -> tuple[str | None, str | None]:
+    """Single 'Value' column of absolute maximum ratings: '±20' -> (-20, 20),
+    '-55 to 175' -> (-55, 175), '100' -> (None, 100): the value is a maximum."""
+    text = text.replace(" ", "")
+    if text.startswith("\u00b1"):
+        return "-" + text[1:], text[1:]
+    if "to" in text:
+        lo, hi = text.split("to", 1)
+        return lo, hi
+    return None, text or None
+
+
+def _positional_values(page, table, row_idx, cols, n_header) -> dict[str, list[str]]:
+    """TI draws no vertical lines, so pdfplumber merges Min/Typ/Max into one cell ('1.5 1.9 2.3').
+    We read the numbers' x positions and give each one to the closest Min/Typ/Max header."""
+    centers = {}
+    for key in VALUE_KEYS:
+        for d in range(n_header):
+            if key in cols and (bbox := table.rows[d].cells[cols[key]]):
+                centers[key] = (bbox[0] + bbox[2]) / 2
+                break
+    # The row bbox can span several visual rows when a neighbour cell is merged,
+    # so take the height from the value cell itself.
+    cells = table.rows[row_idx].cells
+    row_bbox = next(cells[cols[k]] for k in VALUE_KEYS if k in cols and cells[cols[k]])
+    x0 = min(centers.values()) - 30
+    x1 = max(centers.values()) + 30
+    out: dict[str, list[str]] = {k: [] for k in VALUE_KEYS}
+    for w in page.crop((x0, row_bbox[1], x1, row_bbox[3])).extract_words():
+        try:
+            parse_number(w["text"])
+        except ValueError:
+            continue
+        mid = (w["x0"] + w["x1"]) / 2
+        out[min(centers, key=lambda k: abs(centers[k] - mid))].append(w["text"])
+    return out
+
+
 def extract(pdf_path: str, part: str) -> list[Parameter]:
     params: list[Parameter] = []
     with pdfplumber.open(pdf_path) as pdf:
@@ -89,33 +146,64 @@ def extract(pdf_path: str, part: str) -> list[Parameter]:
                 cols, n_header = _map_header(rows)
                 if not cols:
                     continue  # not a parameter table (e.g. ordering info)
+                prev: dict = {}
                 for row_idx in range(n_header, len(rows)):
-                    params += _row_to_params(page, table, rows, row_idx, cols, part, page_no)
+                    params += _row_to_params(page, table, rows, row_idx, cols, n_header,
+                                             part, page_no, prev)
     return [verify(p) for p in params]
 
 
-def _row_to_params(page, table, rows, row_idx, cols, part, page_no) -> list[Parameter]:
+def _row_to_params(page, table, rows, row_idx, cols, n_header, part, page_no, prev) -> list[Parameter]:
+    """prev holds symbol/name/unit/conditions of the row above. A merged cell (pdfplumber
+    returns None) means 'same as above', so those fields are carried down."""
     row = rows[row_idx]
     cell = lambda key: row[cols[key]] if key in cols else None
-    # Symbol cells look like 'R\nDS(on)': the newline is a subscript, not a 2nd value.
-    symbol = re.sub(r"\s+", "", cell("symbol") or "")
+    value_keys = [k for k in (*VALUE_KEYS, "value") if k in cols]
+    if all(not cell(k) for k in value_keys) and not cell("unit"):
+        return []  # section title like 'STATIC CHARACTERISTICS', or empty row
+
+    if "symbol" in cols:
+        raw = cell("symbol")
+        if raw is None:
+            symbol, name = prev.get("symbol", ""), prev.get("name", "")
+        else:
+            # 'R\nDS(on)': the newline is a subscript. ' (1)' is a footnote mark.
+            symbol = re.sub(r"\s+", "", re.sub(r"\s+(\(\d+\))+", "", raw))
+            if "name" in cols:
+                name = " ".join(_split(cell("name")))
+            else:  # Infineon: name is printed left of the table
+                top, bottom = table.rows[row_idx].bbox[1], table.rows[row_idx].bbox[3]
+                name = " ".join((page.crop((0, top, table.bbox[0], bottom)).extract_text() or "").split())
+    else:  # TI: 'BV Drain-to-source voltage' + subscript 'DSS' in one cell, left of the header
+        col = next((j for j in range(cols["name"] + 1) if row[j]), None)
+        if col is None:
+            symbol, name = prev.get("symbol", ""), prev.get("name", "")
+        else:
+            first, _, name = " ".join(_cell_lines(page, table, row_idx, col)).partition(" ")
+            symbol = first
+    name = re.sub(r"\(\d+\)", "", name).strip()
     if not symbol:
         return []
 
-    top, bottom = table.rows[row_idx].bbox[1], table.rows[row_idx].bbox[3]
-    if "name" in cols:
-        name = " ".join(_split(cell("name")))
-    else:
-        name = " ".join((page.crop((0, top, table.bbox[0], bottom)).extract_text() or "").split())
     if "conditions" in cols:
-        cond_lines = _split(cell("conditions"))
-    else:
-        right = page.crop((table.bbox[2], top, page.width, bottom))
-        cond_lines = text_with_subscripts(right.chars)
+        cond_lines = (prev.get("conditions", []) if cell("conditions") is None
+                      else _cell_lines(page, table, row_idx, cols["conditions"]))
+    else:  # Infineon: conditions are printed right of the table
+        top, bottom = table.rows[row_idx].bbox[1], table.rows[row_idx].bbox[3]
+        cond_lines = text_with_subscripts(page.crop((table.bbox[2], top, page.width, bottom)).chars)
 
-    values = {k: _split(cell(k)) for k in ("min", "typ", "max")}
+    unit = (prev.get("unit", "") if cell("unit") is None else cell("unit")).strip()
+    prev.update(symbol=symbol, name=name, unit=unit, conditions=cond_lines)
+
+    if "value" in cols:
+        lo, hi = _range_value(" ".join(_split(cell("value"))))
+        values = {"min": [lo] if lo else [], "typ": [], "max": [hi] if hi else []}
+    elif any(k in cols and cell(k) is None for k in VALUE_KEYS):
+        # merged Min/Typ/Max cell: a lone '1' could be min, typ or max, so use its position
+        values = _positional_values(page, table, row_idx, cols, n_header)
+    else:
+        values = {k: _split(cell(k)) for k in VALUE_KEYS}
     n = max(1, *(len(v) for v in values.values()))
-    unit = (cell("unit") or "").strip()
     parsed_unit = parse_unit(unit)
     scale = parsed_unit[1] if parsed_unit else 1.0
 
@@ -140,8 +228,9 @@ def _row_to_params(page, table, rows, row_idx, cols, part, page_no) -> list[Para
         if len(cond_lines) == n:
             p.conditions = cond_lines[k]
         else:
-            p.conditions = "; ".join(cond_lines)
+            p.conditions = " ".join(cond_lines)
             if n > 1:
                 p.issues.append(f"{n} values but {len(cond_lines)} condition lines: pairing unsure")
+        p.conditions = re.sub(r"\s*\(see [^)]*\)", "", p.conditions).strip()
         out.append(p)
     return out

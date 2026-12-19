@@ -13,7 +13,7 @@ PREFIXES = {
     "p": 1e-12, "n": 1e-9, "\u03bc": 1e-6, "\u00b5": 1e-6, "u": 1e-6,
     "m": 1e-3, "k": 1e3, "M": 1e6, "G": 1e9,
 }
-BASE_UNITS = {"V", "A", "W", "\u03a9", "F", "C", "s", "S", "J", "Hz", "K/W", "\u00b0C", "%"}
+BASE_UNITS = {"V", "A", "W", "\u03a9", "F", "C", "s", "S", "J", "Hz", "K/W", "\u00b0C/W", "\u00b0C", "%"}
 ALIASES = {"Ohm": "\u03a9", "ohm": "\u03a9", "\u2126": "\u03a9", "degC": "\u00b0C"}
 
 
