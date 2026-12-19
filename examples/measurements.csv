@@ -1,0 +1,6 @@
+part,symbol,value,unit,conditions
+BSC014N06NS,RDS(on),1.38,mΩ,VGS=10 V
+BSC014N06NS,RDS(on),2.4,mΩ,VGS=6 V
+BSC014N06NS,VGS(th),2.95,V,
+BSC014N06NS,IGSS,150,nA,
+BSC014N06NS,IDSS,0.8,µA,
