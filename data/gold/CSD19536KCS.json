@@ -1,0 +1,186 @@
+{
+ "part": "CSD19536KCS",
+ "source": "https://www.ti.com/lit/ds/symlink/csd19536kcs.pdf",
+ "pages": [
+  3
+ ],
+ "pages_note": "5.1 Electrical characteristics and 5.2 Thermal information",
+ "note": "Labeled from TI's HTML datasheet viewer; thermal values from an independent PDF-to-markdown conversion.",
+ "parameters": [
+  {
+   "symbol": "BVDSS",
+   "unit": "V",
+   "min": 100,
+   "typ": null,
+   "max": null
+  },
+  {
+   "symbol": "IDSS",
+   "unit": "μA",
+   "min": null,
+   "typ": null,
+   "max": 1
+  },
+  {
+   "symbol": "IGSS",
+   "unit": "nA",
+   "min": null,
+   "typ": null,
+   "max": 100
+  },
+  {
+   "symbol": "VGS(th)",
+   "unit": "V",
+   "min": 2.1,
+   "typ": 2.5,
+   "max": 3.2
+  },
+  {
+   "symbol": "RDS(on)",
+   "unit": "mΩ",
+   "min": null,
+   "typ": 2.5,
+   "max": 3.2
+  },
+  {
+   "symbol": "RDS(on)",
+   "unit": "mΩ",
+   "min": null,
+   "typ": 2.3,
+   "max": 2.7
+  },
+  {
+   "symbol": "gfs",
+   "unit": "S",
+   "min": null,
+   "typ": 307,
+   "max": null
+  },
+  {
+   "symbol": "Ciss",
+   "unit": "pF",
+   "min": null,
+   "typ": 9250,
+   "max": 12000
+  },
+  {
+   "symbol": "Coss",
+   "unit": "pF",
+   "min": null,
+   "typ": 1820,
+   "max": 2370
+  },
+  {
+   "symbol": "Crss",
+   "unit": "pF",
+   "min": null,
+   "typ": 47,
+   "max": 61
+  },
+  {
+   "symbol": "RG",
+   "unit": "Ω",
+   "min": null,
+   "typ": 1.4,
+   "max": 2.8
+  },
+  {
+   "symbol": "Qg",
+   "unit": "nC",
+   "min": null,
+   "typ": 118,
+   "max": 153
+  },
+  {
+   "symbol": "Qgd",
+   "unit": "nC",
+   "min": null,
+   "typ": 17,
+   "max": null
+  },
+  {
+   "symbol": "Qgs",
+   "unit": "nC",
+   "min": null,
+   "typ": 37,
+   "max": null
+  },
+  {
+   "symbol": "Qg(th)",
+   "unit": "nC",
+   "min": null,
+   "typ": 24,
+   "max": null
+  },
+  {
+   "symbol": "Qoss",
+   "unit": "nC",
+   "min": null,
+   "typ": 335,
+   "max": null
+  },
+  {
+   "symbol": "td(on)",
+   "unit": "ns",
+   "min": null,
+   "typ": 14,
+   "max": null
+  },
+  {
+   "symbol": "tr",
+   "unit": "ns",
+   "min": null,
+   "typ": 8,
+   "max": null
+  },
+  {
+   "symbol": "td(off)",
+   "unit": "ns",
+   "min": null,
+   "typ": 38,
+   "max": null
+  },
+  {
+   "symbol": "tf",
+   "unit": "ns",
+   "min": null,
+   "typ": 5,
+   "max": null
+  },
+  {
+   "symbol": "VSD",
+   "unit": "V",
+   "min": null,
+   "typ": 0.9,
+   "max": 1.1
+  },
+  {
+   "symbol": "Qrr",
+   "unit": "nC",
+   "min": null,
+   "typ": 548,
+   "max": null
+  },
+  {
+   "symbol": "trr",
+   "unit": "ns",
+   "min": null,
+   "typ": 110,
+   "max": null
+  },
+  {
+   "symbol": "RθJC",
+   "unit": "°C/W",
+   "min": null,
+   "typ": null,
+   "max": 0.4
+  },
+  {
+   "symbol": "RθJA",
+   "unit": "°C/W",
+   "min": null,
+   "typ": null,
+   "max": 62
+  }
+ ]
+}

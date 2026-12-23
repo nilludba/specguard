@@ -1,0 +1,285 @@
+{
+ "part": "IRFI4410Z",
+ "source": "https://www.mouser.com/datasheet/2/196/Infineon_IRFI4410Z_DS_v01_02_EN-1732106.pdf",
+ "pages": [
+  1,
+  2
+ ],
+ "pages_note": "Absolute maximum ratings, thermal resistance, electrical characteristics (older IR layout)",
+ "note": "Labeled from an independent PDF-to-markdown conversion (Firecrawl). Rows without a symbol (derating factor, soldering, torque) are not labeled.",
+ "parameters": [
+  {
+   "symbol": "ID",
+   "unit": "A",
+   "min": null,
+   "typ": null,
+   "max": 43
+  },
+  {
+   "symbol": "ID",
+   "unit": "A",
+   "min": null,
+   "typ": null,
+   "max": 30
+  },
+  {
+   "symbol": "IDM",
+   "unit": "A",
+   "min": null,
+   "typ": null,
+   "max": 170
+  },
+  {
+   "symbol": "PD",
+   "unit": "W",
+   "min": null,
+   "typ": null,
+   "max": 47
+  },
+  {
+   "symbol": "VGS",
+   "unit": "V",
+   "min": -30,
+   "typ": null,
+   "max": 30
+  },
+  {
+   "symbol": "EAS",
+   "unit": "mJ",
+   "min": null,
+   "typ": null,
+   "max": 310
+  },
+  {
+   "symbol": "TJ",
+   "unit": "°C",
+   "min": -55,
+   "typ": null,
+   "max": 175
+  },
+  {
+   "symbol": "RθJC",
+   "unit": "°C/W",
+   "min": null,
+   "typ": null,
+   "max": 3.2
+  },
+  {
+   "symbol": "RθJA",
+   "unit": "°C/W",
+   "min": null,
+   "typ": null,
+   "max": 65
+  },
+  {
+   "symbol": "V(BR)DSS",
+   "unit": "V",
+   "min": 100,
+   "typ": null,
+   "max": null
+  },
+  {
+   "symbol": "ΔV(BR)DSS/ΔTJ",
+   "unit": "mV/°C",
+   "min": null,
+   "typ": 95,
+   "max": null
+  },
+  {
+   "symbol": "RDS(on)",
+   "unit": "mΩ",
+   "min": null,
+   "typ": 7.9,
+   "max": 9.3
+  },
+  {
+   "symbol": "VGS(th)",
+   "unit": "V",
+   "min": 2.0,
+   "typ": null,
+   "max": 4.0
+  },
+  {
+   "symbol": "IDSS",
+   "unit": "µA",
+   "min": null,
+   "typ": null,
+   "max": 20
+  },
+  {
+   "symbol": "IDSS",
+   "unit": "µA",
+   "min": null,
+   "typ": null,
+   "max": 250
+  },
+  {
+   "symbol": "IGSS",
+   "unit": "nA",
+   "min": null,
+   "typ": null,
+   "max": 100
+  },
+  {
+   "symbol": "IGSS",
+   "unit": "nA",
+   "min": null,
+   "typ": null,
+   "max": -100
+  },
+  {
+   "symbol": "RG",
+   "unit": "Ω",
+   "min": null,
+   "typ": 0.9,
+   "max": null
+  },
+  {
+   "symbol": "gfs",
+   "unit": "S",
+   "min": 80,
+   "typ": null,
+   "max": null
+  },
+  {
+   "symbol": "Qg",
+   "unit": "nC",
+   "min": null,
+   "typ": 81,
+   "max": 110
+  },
+  {
+   "symbol": "Qgs",
+   "unit": "nC",
+   "min": null,
+   "typ": 18,
+   "max": null
+  },
+  {
+   "symbol": "Qgd",
+   "unit": "nC",
+   "min": null,
+   "typ": 23,
+   "max": null
+  },
+  {
+   "symbol": "td(on)",
+   "unit": "ns",
+   "min": null,
+   "typ": 15,
+   "max": null
+  },
+  {
+   "symbol": "tr",
+   "unit": "ns",
+   "min": null,
+   "typ": 27,
+   "max": null
+  },
+  {
+   "symbol": "td(off)",
+   "unit": "ns",
+   "min": null,
+   "typ": 43,
+   "max": null
+  },
+  {
+   "symbol": "tf",
+   "unit": "ns",
+   "min": null,
+   "typ": 30,
+   "max": null
+  },
+  {
+   "symbol": "Ciss",
+   "unit": "pF",
+   "min": null,
+   "typ": 4910,
+   "max": null
+  },
+  {
+   "symbol": "Coss",
+   "unit": "pF",
+   "min": null,
+   "typ": 330,
+   "max": null
+  },
+  {
+   "symbol": "Crss",
+   "unit": "pF",
+   "min": null,
+   "typ": 150,
+   "max": null
+  },
+  {
+   "symbol": "Cosseff.(ER)",
+   "unit": "pF",
+   "min": null,
+   "typ": 420,
+   "max": null
+  },
+  {
+   "symbol": "Cosseff.(TR)",
+   "unit": "pF",
+   "min": null,
+   "typ": 680,
+   "max": null
+  },
+  {
+   "symbol": "IS",
+   "unit": "A",
+   "min": null,
+   "typ": null,
+   "max": 43
+  },
+  {
+   "symbol": "ISM",
+   "unit": "A",
+   "min": null,
+   "typ": null,
+   "max": 170
+  },
+  {
+   "symbol": "VSD",
+   "unit": "V",
+   "min": null,
+   "typ": null,
+   "max": 1.3
+  },
+  {
+   "symbol": "trr",
+   "unit": "ns",
+   "min": null,
+   "typ": 47,
+   "max": 71
+  },
+  {
+   "symbol": "trr",
+   "unit": "ns",
+   "min": null,
+   "typ": 54,
+   "max": 81
+  },
+  {
+   "symbol": "Qrr",
+   "unit": "nC",
+   "min": null,
+   "typ": 110,
+   "max": 160
+  },
+  {
+   "symbol": "Qrr",
+   "unit": "nC",
+   "min": null,
+   "typ": 140,
+   "max": 210
+  },
+  {
+   "symbol": "IRRM",
+   "unit": "A",
+   "min": null,
+   "typ": 2.5,
+   "max": null
+  }
+ ]
+}

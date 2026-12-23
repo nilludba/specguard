@@ -1,0 +1,250 @@
+{
+ "part": "STL220N6F7",
+ "source": "https://www.st.com/resource/en/datasheet/stl220n6f7.pdf",
+ "pages": [
+  2,
+  3
+ ],
+ "pages_note": "Absolute maximum ratings, thermal data, electrical characteristics",
+ "note": "Labeled from an independent PDF-to-markdown conversion (Firecrawl), checked against the PDF (the converter labels the storage-temperature row Tj; the PDF says Tstg).",
+ "parameters": [
+  {
+   "symbol": "VDS",
+   "unit": "V",
+   "min": null,
+   "typ": null,
+   "max": 60
+  },
+  {
+   "symbol": "VGS",
+   "unit": "V",
+   "min": -20,
+   "typ": null,
+   "max": 20
+  },
+  {
+   "symbol": "ID",
+   "unit": "A",
+   "min": null,
+   "typ": null,
+   "max": 120
+  },
+  {
+   "symbol": "ID",
+   "unit": "A",
+   "min": null,
+   "typ": null,
+   "max": 120
+  },
+  {
+   "symbol": "IDM",
+   "unit": "A",
+   "min": null,
+   "typ": null,
+   "max": 480
+  },
+  {
+   "symbol": "ID",
+   "unit": "A",
+   "min": null,
+   "typ": null,
+   "max": 40
+  },
+  {
+   "symbol": "ID",
+   "unit": "A",
+   "min": null,
+   "typ": null,
+   "max": 28.5
+  },
+  {
+   "symbol": "IDM",
+   "unit": "A",
+   "min": null,
+   "typ": null,
+   "max": 160
+  },
+  {
+   "symbol": "EAS",
+   "unit": "mJ",
+   "min": null,
+   "typ": null,
+   "max": 900
+  },
+  {
+   "symbol": "PTOT",
+   "unit": "W",
+   "min": null,
+   "typ": null,
+   "max": 188
+  },
+  {
+   "symbol": "PTOT",
+   "unit": "W",
+   "min": null,
+   "typ": null,
+   "max": 4.8
+  },
+  {
+   "symbol": "Tj",
+   "unit": "°C",
+   "min": -55,
+   "typ": null,
+   "max": 175
+  },
+  {
+   "symbol": "Tstg",
+   "unit": "°C",
+   "min": -55,
+   "typ": null,
+   "max": 175
+  },
+  {
+   "symbol": "Rthj-pcb",
+   "unit": "°C/W",
+   "min": null,
+   "typ": null,
+   "max": 31.3
+  },
+  {
+   "symbol": "Rthj-case",
+   "unit": "°C/W",
+   "min": null,
+   "typ": null,
+   "max": 0.8
+  },
+  {
+   "symbol": "V(BR)DSS",
+   "unit": "V",
+   "min": 60,
+   "typ": null,
+   "max": null
+  },
+  {
+   "symbol": "IDSS",
+   "unit": "μA",
+   "min": null,
+   "typ": null,
+   "max": 1
+  },
+  {
+   "symbol": "IGSS",
+   "unit": "nA",
+   "min": null,
+   "typ": null,
+   "max": 100
+  },
+  {
+   "symbol": "VGS(th)",
+   "unit": "V",
+   "min": 2,
+   "typ": null,
+   "max": 4
+  },
+  {
+   "symbol": "RDS(on)",
+   "unit": "mΩ",
+   "min": null,
+   "typ": 1.2,
+   "max": 1.4
+  },
+  {
+   "symbol": "Ciss",
+   "unit": "pF",
+   "min": null,
+   "typ": 6500,
+   "max": null
+  },
+  {
+   "symbol": "Coss",
+   "unit": "pF",
+   "min": null,
+   "typ": 3200,
+   "max": null
+  },
+  {
+   "symbol": "Crss",
+   "unit": "pF",
+   "min": null,
+   "typ": 230,
+   "max": null
+  },
+  {
+   "symbol": "Qg",
+   "unit": "nC",
+   "min": null,
+   "typ": 98,
+   "max": null
+  },
+  {
+   "symbol": "Qgs",
+   "unit": "nC",
+   "min": null,
+   "typ": 38,
+   "max": null
+  },
+  {
+   "symbol": "Qgd",
+   "unit": "nC",
+   "min": null,
+   "typ": 28,
+   "max": null
+  },
+  {
+   "symbol": "td(on)",
+   "unit": "ns",
+   "min": null,
+   "typ": 41,
+   "max": null
+  },
+  {
+   "symbol": "tr",
+   "unit": "ns",
+   "min": null,
+   "typ": 45,
+   "max": null
+  },
+  {
+   "symbol": "td(off)",
+   "unit": "ns",
+   "min": null,
+   "typ": 68,
+   "max": null
+  },
+  {
+   "symbol": "tf",
+   "unit": "ns",
+   "min": null,
+   "typ": 35,
+   "max": null
+  },
+  {
+   "symbol": "VSD",
+   "unit": "V",
+   "min": null,
+   "typ": null,
+   "max": 1.2
+  },
+  {
+   "symbol": "trr",
+   "unit": "ns",
+   "min": null,
+   "typ": 69,
+   "max": null
+  },
+  {
+   "symbol": "Qrr",
+   "unit": "nC",
+   "min": null,
+   "typ": 103,
+   "max": null
+  },
+  {
+   "symbol": "IRRM",
+   "unit": "A",
+   "min": null,
+   "typ": 3,
+   "max": null
+  }
+ ]
+}
