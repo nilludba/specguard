@@ -1,0 +1,319 @@
+{
+ "part": "UCC27211",
+ "source": "https://www.ti.com/lit/ds/symlink/ucc27211.pdf",
+ "pages": [
+  7,
+  8
+ ],
+ "note": "HELD-OUT: labeled from poppler pdftotext -layout before SpecGuard was ever run on this datasheet. Rows with no printed symbol are not labeled.",
+ "parameters": [
+  {
+   "symbol": "IDD",
+   "unit": "mA",
+   "min": null,
+   "typ": 0.11,
+   "max": 0.19
+  },
+  {
+   "symbol": "IDDO",
+   "unit": "mA",
+   "min": null,
+   "typ": 1.4,
+   "max": 3
+  },
+  {
+   "symbol": "IHB",
+   "unit": "mA",
+   "min": null,
+   "typ": 0.065,
+   "max": 0.12
+  },
+  {
+   "symbol": "IHBO",
+   "unit": "mA",
+   "min": null,
+   "typ": 1.3,
+   "max": 3
+  },
+  {
+   "symbol": "IHBS",
+   "unit": "µA",
+   "min": null,
+   "typ": 0.0005,
+   "max": 1
+  },
+  {
+   "symbol": "IHBSO",
+   "unit": "mA",
+   "min": null,
+   "typ": 0.03,
+   "max": 1
+  },
+  {
+   "symbol": "VHIT_HI",
+   "unit": "V",
+   "min": 1.7,
+   "typ": 2.3,
+   "max": 2.7
+  },
+  {
+   "symbol": "VHIT_LI",
+   "unit": "V",
+   "min": 1.7,
+   "typ": 2.3,
+   "max": 2.7
+  },
+  {
+   "symbol": "VLIT_HI",
+   "unit": "V",
+   "min": 1.2,
+   "typ": 1.6,
+   "max": 1.9
+  },
+  {
+   "symbol": "VLIT_LI",
+   "unit": "V",
+   "min": 1.2,
+   "typ": 1.6,
+   "max": 1.9
+  },
+  {
+   "symbol": "VIHYSHI",
+   "unit": "V",
+   "min": null,
+   "typ": 0.7,
+   "max": null
+  },
+  {
+   "symbol": "VIHYSLI",
+   "unit": "V",
+   "min": null,
+   "typ": 0.7,
+   "max": null
+  },
+  {
+   "symbol": "RIN_HI",
+   "unit": "kΩ",
+   "min": null,
+   "typ": 68,
+   "max": null
+  },
+  {
+   "symbol": "RIN_LI",
+   "unit": "kΩ",
+   "min": null,
+   "typ": 68,
+   "max": null
+  },
+  {
+   "symbol": "VDDR",
+   "unit": "V",
+   "min": 6.2,
+   "typ": 7,
+   "max": 7.8
+  },
+  {
+   "symbol": "VDDHYS",
+   "unit": "V",
+   "min": null,
+   "typ": 0.5,
+   "max": null
+  },
+  {
+   "symbol": "VHBR",
+   "unit": "V",
+   "min": 5.6,
+   "typ": 6.7,
+   "max": 7.9
+  },
+  {
+   "symbol": "VHBHYS",
+   "unit": "V",
+   "min": null,
+   "typ": 1.1,
+   "max": null
+  },
+  {
+   "symbol": "VF",
+   "unit": "V",
+   "min": null,
+   "typ": 0.65,
+   "max": 0.85
+  },
+  {
+   "symbol": "VFI",
+   "unit": "V",
+   "min": null,
+   "typ": 0.9,
+   "max": 1.05
+  },
+  {
+   "symbol": "RD",
+   "unit": "Ω",
+   "min": 0.3,
+   "typ": 0.55,
+   "max": 0.85
+  },
+  {
+   "symbol": "VLOL",
+   "unit": "V",
+   "min": null,
+   "typ": 0.07,
+   "max": 0.19
+  },
+  {
+   "symbol": "VLOH",
+   "unit": "V",
+   "min": null,
+   "typ": 0.11,
+   "max": 0.29
+  },
+  {
+   "symbol": "VHOL",
+   "unit": "V",
+   "min": null,
+   "typ": 0.07,
+   "max": 0.19
+  },
+  {
+   "symbol": "VHOH",
+   "unit": "V",
+   "min": null,
+   "typ": 0.11,
+   "max": 0.29
+  },
+  {
+   "symbol": "tDLFF",
+   "unit": "ns",
+   "min": 10,
+   "typ": 19,
+   "max": 30
+  },
+  {
+   "symbol": "tDHFF",
+   "unit": "ns",
+   "min": 10,
+   "typ": 19,
+   "max": 30
+  },
+  {
+   "symbol": "tDLRR",
+   "unit": "ns",
+   "min": 10,
+   "typ": 20,
+   "max": 40
+  },
+  {
+   "symbol": "tDHRR",
+   "unit": "ns",
+   "min": 10,
+   "typ": 20,
+   "max": 40
+  },
+  {
+   "symbol": "tMON",
+   "unit": "ns",
+   "min": null,
+   "typ": 4,
+   "max": 9.5
+  },
+  {
+   "symbol": "tMON",
+   "unit": "ns",
+   "min": null,
+   "typ": 4,
+   "max": 17
+  },
+  {
+   "symbol": "tMOFF",
+   "unit": "ns",
+   "min": null,
+   "typ": 4,
+   "max": 9.5
+  },
+  {
+   "symbol": "tMOFF",
+   "unit": "ns",
+   "min": null,
+   "typ": 4,
+   "max": 17
+  },
+  {
+   "symbol": "tR_LO",
+   "unit": "ns",
+   "min": null,
+   "typ": 7.2,
+   "max": null
+  },
+  {
+   "symbol": "tR_HO",
+   "unit": "ns",
+   "min": null,
+   "typ": 7.2,
+   "max": null
+  },
+  {
+   "symbol": "tF_LO",
+   "unit": "ns",
+   "min": null,
+   "typ": 5.5,
+   "max": null
+  },
+  {
+   "symbol": "tF_HO",
+   "unit": "ns",
+   "min": null,
+   "typ": 5.5,
+   "max": null
+  },
+  {
+   "symbol": "tR_LO_p1",
+   "unit": "µs",
+   "min": null,
+   "typ": 0.27,
+   "max": 0.6
+  },
+  {
+   "symbol": "tR_HO_p1",
+   "unit": "µs",
+   "min": null,
+   "typ": 0.27,
+   "max": 0.6
+  },
+  {
+   "symbol": "tF_LO_p1",
+   "unit": "µs",
+   "min": null,
+   "typ": 0.16,
+   "max": 0.4
+  },
+  {
+   "symbol": "tF_HO_p1",
+   "unit": "µs",
+   "min": null,
+   "typ": 0.16,
+   "max": 0.4
+  },
+  {
+   "symbol": "tIN_PW",
+   "unit": "ns",
+   "min": null,
+   "typ": null,
+   "max": 40
+  },
+  {
+   "symbol": "tIN_PW",
+   "unit": "ns",
+   "min": null,
+   "typ": null,
+   "max": 40
+  },
+  {
+   "symbol": "tOFF_BSD",
+   "unit": "ns",
+   "min": null,
+   "typ": 20,
+   "max": null
+  }
+ ]
+}

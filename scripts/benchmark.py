@@ -1,6 +1,7 @@
 """Score the extractor on every labeled datasheet and print a markdown table.
 
-    python scripts/fetch.py && python scripts/benchmark.py
+    python scripts/fetch.py && python scripts/benchmark.py            # development set
+    python scripts/benchmark.py gold_heldout                            # held-out set
 """
 import json
 import pathlib
@@ -14,7 +15,8 @@ from specguard.extract import extract  # noqa: E402
 total = {"gold": 0, "correct": 0, "extracted": 0, "verified_but_wrong": 0}
 print("| Datasheet | Pages | Labeled | Correct | Precision | Recall | Verified but wrong | Missed |")
 print("|---|---|---|---|---|---|---|---|")
-for gold_file in sorted((ROOT / "data" / "gold").glob("*.json")):
+GOLD_DIR = ROOT / "data" / (sys.argv[1] if len(sys.argv) > 1 else "gold")
+for gold_file in sorted(GOLD_DIR.glob("*.json")):
     gold = load_gold(str(gold_file))
     pdf = ROOT / "data" / "pdfs" / f"{gold['part']}.pdf"
     if not pdf.exists():

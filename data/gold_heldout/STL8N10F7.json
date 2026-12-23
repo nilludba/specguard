@@ -1,0 +1,250 @@
+{
+ "part": "STL8N10F7",
+ "source": "https://www.st.com/resource/en/datasheet/stl8n10f7.pdf",
+ "pages": [
+  3,
+  4,
+  5
+ ],
+ "note": "HELD-OUT: labeled from poppler pdftotext -layout before SpecGuard was ever run on this datasheet. Rows with no printed symbol are not labeled.",
+ "parameters": [
+  {
+   "symbol": "VDS",
+   "unit": "V",
+   "min": null,
+   "typ": null,
+   "max": 100
+  },
+  {
+   "symbol": "VGS",
+   "unit": "V",
+   "min": -20,
+   "typ": null,
+   "max": 20
+  },
+  {
+   "symbol": "ID",
+   "unit": "A",
+   "min": null,
+   "typ": null,
+   "max": 8
+  },
+  {
+   "symbol": "ID",
+   "unit": "A",
+   "min": null,
+   "typ": null,
+   "max": 6
+  },
+  {
+   "symbol": "ID",
+   "unit": "A",
+   "min": null,
+   "typ": null,
+   "max": 35
+  },
+  {
+   "symbol": "ID",
+   "unit": "A",
+   "min": null,
+   "typ": null,
+   "max": 22
+  },
+  {
+   "symbol": "IDM",
+   "unit": "A",
+   "min": null,
+   "typ": null,
+   "max": 32
+  },
+  {
+   "symbol": "IDM",
+   "unit": "A",
+   "min": null,
+   "typ": null,
+   "max": 140
+  },
+  {
+   "symbol": "PTOT",
+   "unit": "W",
+   "min": null,
+   "typ": null,
+   "max": 50
+  },
+  {
+   "symbol": "PTOT",
+   "unit": "W",
+   "min": null,
+   "typ": null,
+   "max": 2.9
+  },
+  {
+   "symbol": "Tstg",
+   "unit": "°C",
+   "min": -55,
+   "typ": null,
+   "max": 150
+  },
+  {
+   "symbol": "Tj",
+   "unit": "°C",
+   "min": -55,
+   "typ": null,
+   "max": 150
+  },
+  {
+   "symbol": "Rthj-case",
+   "unit": "°C/W",
+   "min": null,
+   "typ": null,
+   "max": 2.5
+  },
+  {
+   "symbol": "Rthj-pcb",
+   "unit": "°C/W",
+   "min": null,
+   "typ": null,
+   "max": 42.8
+  },
+  {
+   "symbol": "V(BR)DSS",
+   "unit": "V",
+   "min": 100,
+   "typ": null,
+   "max": null
+  },
+  {
+   "symbol": "IDSS",
+   "unit": "µA",
+   "min": null,
+   "typ": null,
+   "max": 1
+  },
+  {
+   "symbol": "IDSS",
+   "unit": "µA",
+   "min": null,
+   "typ": null,
+   "max": 100
+  },
+  {
+   "symbol": "IGSS",
+   "unit": "nA",
+   "min": -100,
+   "typ": null,
+   "max": 100
+  },
+  {
+   "symbol": "VGS(th)",
+   "unit": "V",
+   "min": 2.5,
+   "typ": null,
+   "max": 4.5
+  },
+  {
+   "symbol": "RDS(on)",
+   "unit": "mΩ",
+   "min": null,
+   "typ": 17,
+   "max": 20
+  },
+  {
+   "symbol": "Ciss",
+   "unit": "pF",
+   "min": null,
+   "typ": 1640,
+   "max": null
+  },
+  {
+   "symbol": "Coss",
+   "unit": "pF",
+   "min": null,
+   "typ": 360,
+   "max": null
+  },
+  {
+   "symbol": "Crss",
+   "unit": "pF",
+   "min": null,
+   "typ": 25,
+   "max": null
+  },
+  {
+   "symbol": "Qg",
+   "unit": "nC",
+   "min": null,
+   "typ": 25,
+   "max": null
+  },
+  {
+   "symbol": "Qgs",
+   "unit": "nC",
+   "min": null,
+   "typ": 12,
+   "max": null
+  },
+  {
+   "symbol": "Qgd",
+   "unit": "nC",
+   "min": null,
+   "typ": 5,
+   "max": null
+  },
+  {
+   "symbol": "td(on)",
+   "unit": "ns",
+   "min": null,
+   "typ": 15,
+   "max": null
+  },
+  {
+   "symbol": "tr",
+   "unit": "ns",
+   "min": null,
+   "typ": 17,
+   "max": null
+  },
+  {
+   "symbol": "td(off)",
+   "unit": "ns",
+   "min": null,
+   "typ": 24,
+   "max": null
+  },
+  {
+   "symbol": "tf",
+   "unit": "ns",
+   "min": null,
+   "typ": 8,
+   "max": null
+  },
+  {
+   "symbol": "VSD",
+   "unit": "V",
+   "min": null,
+   "typ": null,
+   "max": 1.1
+  },
+  {
+   "symbol": "trr",
+   "unit": "ns",
+   "min": null,
+   "typ": 53,
+   "max": null
+  },
+  {
+   "symbol": "Qrr",
+   "unit": "nC",
+   "min": null,
+   "typ": 67,
+   "max": null
+  },
+  {
+   "symbol": "IRRM",
+   "unit": "A",
+   "min": null,
+   "typ": 2.5,
+   "max": null
+  }
+ ]
+}
