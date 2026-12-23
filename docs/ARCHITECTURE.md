@@ -115,8 +115,34 @@ Found while running on Infineon BSC014N06NS, each now handled in code:
     is either a title like `DYNAMIC CHARACTERISTICS` (one filled cell: skip) or a
     parameter sharing the values above (ST `Tstg`: carry the values down). If the
     symbol is merged too, we cannot know it, so the row is `needs_review`.
+15. **Symbol inside the name (TI gate drivers):** "Minimum operating V_OFF voltage after
+    supply start". The symbol is found by font: normal-size letters directly followed by
+    smaller subscript letters. Small footnote marks like `(1)` are ignored.
+16. **Empty vs merged symbol cell.** pdfplumber returns `None` both for a cell merged
+    from above and for one it cannot see. Only the table geometry (a cell that starts in
+    an earlier row and covers this one) allows inheriting the symbol above. Otherwise
+    the row has no symbol and is `needs_review`. Before this, TI's "Peak pullup current"
+    rows took the symbol `VLOH` and were marked verified.
+17. **Offset header grid (ST STL8N10F7):** header cells and data cells sit on different
+    grid columns. When every header column is empty of data, headers are matched to data
+    columns by x position.
 
-## 5. Scaling it up (system design)
+## 5. How accuracy is measured
+
+- **Development set** (`data/gold/`): datasheets I look at while fixing the extractor.
+  Its score is optimistic by construction.
+- **Held-out set** (`data/gold_heldout/`): unseen datasheets, labeled and committed
+  before the first run, run once, result recorded as-is. After any fix based on them,
+  they move to the development set.
+- Every run checks all datasheets, so a fix for one layout that breaks another shows up
+  at once (regression test).
+- Labels come from a different tool than the parser (TI HTML viewer, poppler
+  `pdftotext`), so the parser is never graded against its own reading.
+
+Held-out v1 showed the gap: development 241/241, held-out 68/114 with 15
+verified-but-wrong.
+
+## 6. Scaling it up (system design)
 
 Today: a CLI on one laptop. If Infineon wanted this as an internal service for
 10,000 datasheets and 200 engineers:

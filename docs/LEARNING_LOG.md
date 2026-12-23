@@ -72,3 +72,30 @@ one-cell rows as titles and flagging rows that inherit symbol and values togethe
 
 **Lesson:** every fix for one layout broke another. Without the benchmark, each
 regression would have gone unnoticed.
+
+## 2026-12-23 – Day 2, evening: gate drivers and the held-out test
+
+**Gate drivers** (TI UCC27517, Infineon 2EDN752x) broke two assumptions: TI writes the
+symbol anywhere in the name cell (fixed by reading the font: base letters + smaller
+subscript letters), and test conditions span two columns merged sideways. Also found:
+my own gold label for ST220 `Tstg` was wrong (the PDF prints one merged `Tj` cell);
+the label was removed and the mistake noted in the file.
+
+**The development set reached 241/241.** That looked too good, because I had tuned the
+extractor on exactly those datasheets. So I made a held-out set: 3 new datasheets,
+labeled from `pdftotext` and committed before SpecGuard ever ran on them.
+
+**Held-out result:** first run crashed. After fixing only the crash: **68/114 correct,
+15 wrong values marked verified.** Overfitting, measured.
+
+**Causes (all general, none specific to one sheet):** `crop()` failing on a table
+outside the page box; rows with no printed symbol inheriting the symbol above; an ST
+header grid offset from its data grid; spaces inside symbols; a control character in
+`Tj,Tstg`. One fix (header alignment) first broke TI completely (57 verified-but-wrong
+on the development set), which the regression run caught immediately.
+
+**After the fixes:** 352/355 on all 12 sheets, 0 verified-but-wrong. These 3 sheets
+are now development data. The next honest number needs a new held-out set.
+
+**Lesson:** a score on data you tuned on is not a result. The held-out number (60%) is
+the one to quote, together with how it was fixed.

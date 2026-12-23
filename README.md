@@ -70,30 +70,46 @@ CSD18540Q5B
 
 ## Accuracy (measured, not claimed)
 
-Extraction is scored against values labeled by hand (`data/gold/`):
+Extraction is scored against values labeled by hand, from sources independent of the
+parser (TI's HTML datasheet, poppler's `pdftotext`, a separate PDF-to-markdown
+converter). The number that matters most is **verified but wrong**: a wrong value the
+tool marks as trustworthy. The goal is 0.
 
-| Datasheet | Manufacturer / layout | Labeled values | Correct | Verified but wrong |
-|---|---|---|---|---|
-| BSC014N06NS | Infineon (OptiMOS) | 19 | 19 | 0 |
-| IRFI4410Z | Infineon (older IR layout) | 39 | 38 | 0 |
-| STL110N10F7 | ST | 35 | 35 | 0 |
-| STL220N6F7 | ST | 34 | 33 | 0 |
-| CSD18540Q5B | TI | 26 | 26 | 0 |
-| CSD19536KCS | TI | 25 | 25 | 0 |
-| PSMN1R0-30YLD | Nexperia | 14 | 14 | 0 |
-| **Total** | **4 manufacturers, 5 layouts** | **192** | **190 (99%)** | **0** |
+**Held-out test (the honest number).** Three datasheets SpecGuard had never seen were
+labeled and committed *before* the first run (see the git history):
 
-Run it yourself: `python scripts/fetch.py && python scripts/benchmark.py`.
-Labels for every sheet except the first come from sources independent of the PDF
-parser (TI's HTML datasheet, a separate PDF-to-markdown converter). Both misses are
-one cell that holds two symbols (TJ and TSTG); they are flagged or skipped, never
-stored as verified.
+| Held-out v1 (2026-12-23) | Labeled | Correct | Verified but wrong |
+|---|---|---|---|
+| Infineon IPT015N10N5, ST STL8N10F7, TI UCC27211 | 114 | **68 (60%)** | **15** |
 
-How we got here: the first version, built on Infineon only, extracted **0** values
-from the TI datasheet, and an early fix produced **13 wrong values marked
-verified**. Adding the older IR layout later exposed neighbour-row text leaking into
-cells. Each of these was caught by the benchmark and is described in
-[the log](docs/LEARNING_LOG.md). Seven MOSFET datasheets is still a modest benchmark.
+The first run even crashed. The development set at that time scored 241/241, so the
+extractor was overfitted to the datasheets it was tuned on. The failures came from 5
+general bugs (e.g. a row with no printed symbol took the symbol of the row above),
+all fixed; see [the log](docs/LEARNING_LOG.md). Those 3 sheets were then moved into
+the development set, so a new held-out set is needed for the next honest number
+(`data/gold_heldout/`).
+
+**Development set** (the extractor was tuned on these, so expect this to be optimistic):
+
+| Datasheet | Type | Manufacturer / layout | Labeled | Correct | Verified but wrong |
+|---|---|---|---|---|---|
+| BSC014N06NS | MOSFET | Infineon OptiMOS | 19 | 19 | 0 |
+| IPT015N10N5 | MOSFET | Infineon OptiMOS 5 | 36 | 34 | 0 |
+| IRFI4410Z | MOSFET | Infineon (older IR layout) | 40 | 40 | 0 |
+| 2EDN752x | gate driver | Infineon EiceDRIVER | 22 | 22 | 0 |
+| STL110N10F7 | MOSFET | ST | 35 | 35 | 0 |
+| STL220N6F7 | MOSFET | ST | 33 | 33 | 0 |
+| STL8N10F7 | MOSFET | ST (offset header grid) | 34 | 33 | 0 |
+| CSD18540Q5B | MOSFET | TI | 26 | 26 | 0 |
+| CSD19536KCS | MOSFET | TI | 25 | 25 | 0 |
+| UCC27517 | gate driver | TI | 27 | 27 | 0 |
+| UCC27211 | gate driver | TI | 44 | 44 | 0 |
+| PSMN1R0-30YLD | MOSFET | Nexperia | 14 | 14 | 0 |
+| **Total** | | **12 datasheets, 4 manufacturers** | **355** | **352 (99%)** | **0** |
+
+Run it yourself: `python scripts/fetch.py && python scripts/benchmark.py`. The 3 misses
+are temperature rows where one cell names two symbols (`Tj,Tstg`); they are marked
+`needs_review`, never stored as verified.
 
 ## Run it
 
@@ -121,8 +137,11 @@ streamlit run app.py                         # GUI
 - [x] Part selection with worst-case limits
 - [x] Optional LLM fallback (grounded, always needs review)
 - [x] GUI (Streamlit)
-- [ ] Other device types (gate drivers, sensors) and onsemi/Vishay MOSFETs
-- [ ] Split cells holding two symbols (TJ / TSTG) into two parameters
+- [x] Gate drivers (TI, Infineon)
+- [x] Held-out test with labels committed before the first run
+- [ ] Held-out v2: new unseen datasheets, ideally new manufacturers (onsemi, Vishay)
+- [ ] Sensors and other device types
+- [ ] Split comma-joined symbols ('Tj,Tstg') into two parameters
 - [ ] Label Nexperia's characteristics pages (5–6)
 - [ ] Measure the LLM fallback on the benchmark (needs an API key)
 - [ ] TI absolute maximum ratings table (page 1, no Symbol header: currently skipped)

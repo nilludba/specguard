@@ -5,7 +5,7 @@
   3,
   4
  ],
- "note": "HELD-OUT: labeled from poppler pdftotext -layout before SpecGuard was ever run on this datasheet. Rows with no printed symbol are not labeled.",
+ "note": "Former held-out set v1 (2026-12-23): labeled from poppler pdftotext -layout before SpecGuard was ever run on this datasheet. Rows with no printed symbol are not labeled. First blind result: crash on first run; after the crash fix 34/36, 1 verified-but-wrong. Used for fixing since, so now development data.",
  "parameters": [
   {
    "symbol": "ID",

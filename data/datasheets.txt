@@ -9,3 +9,6 @@ CSD19536KCS https://www.ti.com/lit/ds/symlink/csd19536kcs.pdf
 PSMN1R0-30YLD https://assets.nexperia.com/documents/data-sheet/PSMN1R0-30YLD.pdf
 UCC27517 https://www.ti.com/lit/ds/symlink/ucc27517.pdf
 2EDN752x https://www.infineon.com/assets/row/public/documents/24/49/infineon-2edn752x-2edn852x-ds--datasheet-en.pdf
+IPT015N10N5 https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipt015n10n5-datasheet-en.pdf
+STL8N10F7 https://www.st.com/resource/en/datasheet/stl8n10f7.pdf
+UCC27211 https://www.ti.com/lit/ds/symlink/ucc27211.pdf
