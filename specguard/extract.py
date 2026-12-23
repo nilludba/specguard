@@ -13,6 +13,7 @@ How it works:
 Anything we are not sure about goes into Parameter.issues; verify.py adds more.
 """
 import re
+from dataclasses import replace
 
 import pdfplumber
 
@@ -107,6 +108,88 @@ def _cell_lines(page, table, row_idx, col) -> list[str]:
     return text_with_subscripts(_chars_in(page, bbox)) if bbox else []
 
 
+def _split_symbol_name(chars: list[dict]) -> tuple[str, str]:
+    """TI puts the symbol anywhere inside the name cell: 'Minimum operating V_OFF voltage
+    after supply start'. Taking the first word gives 'Minimum'. The reliable signal is
+    the font: the symbol is the run of normal-size letters directly followed by smaller
+    subscript letters ('V' + 'OFF')."""
+    if not chars:
+        return "", ""
+    big = max(c["size"] for c in chars)
+    chars = _drop_footnote_marks(chars, big)
+    small = [c for c in chars if c["size"] < 0.9 * big]
+    if not small:  # no subscript at all: fall back to 'first word is the symbol'
+        first, _, rest = " ".join(text_with_subscripts(chars)).partition(" ")
+        return first, rest
+    s0 = min(small, key=lambda c: (c["top"], c["x0"]))
+    sub = [s0]
+    for c in sorted((c for c in small if abs(c["top"] - s0["top"]) < 2 and c["x0"] > s0["x0"]),
+                    key=lambda c: c["x0"]):
+        if c["x0"] - sub[-1]["x1"] < 0.3 * c["size"]:
+            sub.append(c)
+    base: list[dict] = []
+    line = [c for c in chars if c["size"] >= 0.9 * big and 0 <= s0["top"] - c["top"] < big]
+    edge = s0["x0"]
+    for c in sorted((c for c in line if c["x1"] <= s0["x0"] + 1), key=lambda c: -c["x1"]):
+        if edge - c["x1"] > 0.2 * c["size"] or not c["text"].strip():
+            break
+        base.insert(0, c)
+        edge = c["x0"]
+    if not base:
+        first, _, rest = " ".join(text_with_subscripts(chars)).partition(" ")
+        return first, rest
+    used = {id(c) for c in base + sub}
+    symbol = "".join(c["text"] for c in base + sub)
+    rest = [c for c in chars if id(c) not in used]
+    name = " ".join(text_with_subscripts(rest))
+    if re.match(r"^[-\u2013]\s", name):  # 'VDD – VOH': the symbol is an expression
+        dash = min((c for c in rest if c["text"] in "-\u2013"), key=lambda c: (c["top"], c["x0"]))
+        symbol2, name = _split_symbol_name([c for c in rest if c is not dash])
+        symbol, name = f"{symbol}-{symbol2}", re.sub(r"^[-\u2013]\s*", "", name)
+    return symbol, name
+
+
+def _drop_footnote_marks(chars: list[dict], big: float) -> list[dict]:
+    """Footnote marks like '(1)' are printed small, like subscripts. Remove runs of small
+    characters that read '(digits)' so they are not taken for a symbol's subscript."""
+    small = sorted((c for c in chars if c["size"] < 0.9 * big), key=lambda c: (round(c["top"]), c["x0"]))
+    runs: list[list[dict]] = []
+    for c in small:
+        if runs and abs(runs[-1][-1]["top"] - c["top"]) < 2 and c["x0"] - runs[-1][-1]["x1"] < 1:
+            runs[-1].append(c)
+        else:
+            runs.append([c])
+    drop = {id(c) for r in runs if re.fullmatch(r"\(\d+\)", "".join(c["text"] for c in r)) for c in r}
+    return [c for c in chars if id(c) not in drop]
+
+
+def _covering_bbox(table, x: float, y: float):
+    """The table cell (merged or not) that covers point (x, y) of the grid."""
+    return next((b for b in table.cells if b[0] <= x <= b[2] and b[1] <= y <= b[3]), None)
+
+
+def _condition_lines(page, table, row_idx, cols) -> list[str]:
+    """TI spreads test conditions over two columns, and one condition cell can be merged
+    sideways or downwards. For each conditions column, find the real cell covering this
+    row and read its text. A downward-merged cell is then shared by every row it covers."""
+    value_cols = [cols[k] for k in (*VALUE_KEYS, "value") if k in cols]
+    lo, hi = max(cols.get("symbol", -1), cols.get("name", -1)), min(value_cols)
+    cond_cols = list(range(lo + 1, hi)) if lo < cols["conditions"] < hi else [cols["conditions"]]
+    cells = [c for c in table.rows[row_idx].cells if c]
+    y = min(cells, key=lambda b: b[3] - b[1])
+    y = (y[1] + y[3]) / 2  # centre of this row's smallest cell (merged cells are taller)
+    seen, lines = [], []
+    for col in cond_cols:
+        xs = [r.cells[col] for r in table.rows if r.cells[col]]
+        if not xs:
+            continue
+        bbox = _covering_bbox(table, (xs[0][0] + xs[0][2]) / 2, y)
+        if bbox and bbox not in seen:
+            seen.append(bbox)
+            lines += [re.sub(r"\[\d+\]", "", t).strip() for t in text_with_subscripts(_chars_in(page, bbox))]
+    return [t for t in lines if t]
+
+
 def _range_value(text: str) -> tuple[str | None, str | None]:
     """Single 'Value' column of absolute maximum ratings: '±20' -> (-20, 20),
     '-55 to 175' -> (-55, 175), '100' -> (None, 100): the value is a maximum."""
@@ -137,7 +220,7 @@ def _positional_values(page, table, row_idx, cols, n_header) -> dict[str, list[s
     out: dict[str, list[str]] = {k: [] for k in VALUE_KEYS}
     for w in page.crop((x0, row_bbox[1], x1, row_bbox[3])).extract_words():
         try:
-            parse_number(w["text"])
+            parse_number(w["text"].lstrip("\u00b1"))
         except ValueError:
             continue
         mid = (w["x0"] + w["x1"]) / 2
@@ -173,6 +256,7 @@ def _row_to_params(page, table, rows, row_idx, cols, n_header, part, page_no, pr
     value_keys = [k for k in (*VALUE_KEYS, "value") if k in cols]
     row_issues: list[str] = []
     extra_cond = ""
+    extra_symbols: list[str] = []
     carried_values = None
     if all(not cell(k) for k in value_keys) and not cell("unit"):
         # ST: 'Tstg' shares one merged value cell with 'TJ' above it (cells are None).
@@ -196,7 +280,12 @@ def _row_to_params(page, table, rows, row_idx, cols, n_header, part, page_no, pr
             if "@" in raw:  # IR style: 'ID @ TC = 25°C' puts a condition in the symbol cell
                 sym, _, extra_cond = " ".join(_cell_lines(page, table, row_idx, cols["symbol"])).partition("@")
                 symbol = re.sub(r"\s+", "", sym)
-            if raw.count("\n") >= 3:  # 'T\nJ\nT\nSTG' = TJ and TSTG in one cell
+            lines = raw.split("\n")
+            if len(lines) >= 4 and len(lines) % 2 == 0 and all(len(x.strip()) <= 2 for x in lines[::2]):
+                # IR: 'T\nJ\nT\nSTG' = letter, subscript, letter, subscript: TJ and TSTG share the row
+                extra_symbols = [lines[i].strip() + lines[i + 1].strip() for i in range(2, len(lines), 2)]
+                symbol = lines[0].strip() + lines[1].strip()
+            elif raw.count("\n") >= 3:
                 row_issues.append("symbol cell holds several symbols")
             if "name" in cols:
                 name = " ".join(_split(cell("name")))
@@ -215,16 +304,16 @@ def _row_to_params(page, table, rows, row_idx, cols, n_header, part, page_no, pr
                 # IR: merged symbol cell, so same symbol as the row above, new name
                 symbol, name = prev.get("symbol", ""), " ".join(_split(name_cell))
             else:
-                symbol, _, name = " ".join(_cell_lines(page, table, row_idx, col)).partition(" ")
+                symbol, name = _split_symbol_name(_chars_in(page, table.rows[row_idx].cells[col]))
         else:
             symbol, name = prev.get("symbol", ""), prev.get("name", "")
-    name = re.sub(r"\(\d+\)", "", name).strip()
+    name = re.sub(r"\(\d+\)|\s*\d\)", "", name).strip()  # footnotes '(1)' and '1)'
+
     if not symbol:
         return []
 
     if "conditions" in cols:
-        cond_lines = (prev.get("conditions", []) if cell("conditions") is None
-                      else _cell_lines(page, table, row_idx, cols["conditions"]))
+        cond_lines = _condition_lines(page, table, row_idx, cols)
     else:  # Infineon: conditions are printed right of the table
         top, bottom = table.rows[row_idx].bbox[1], table.rows[row_idx].bbox[3]
         cond_lines = text_with_subscripts(_chars_in(page, (table.bbox[2], top, page.width, bottom)))
@@ -245,6 +334,8 @@ def _row_to_params(page, table, rows, row_idx, cols, n_header, part, page_no, pr
         values = _positional_values(page, table, row_idx, cols, n_header)
     else:
         values = {k: _split(cell(k)) for k in VALUE_KEYS}
+    if len(values["typ"]) == 1 and values["typ"][0].startswith("\u00b1"):
+        values["typ"] = [values["typ"][0][1:]]  # TI peak current 'typ ±4 A': store the magnitude
     for key in ("min", "max"):  # IR style: '± 30' or '-55 to + 175' inside a Max column
         if len(values[key]) == 1 and re.search(r"\u00b1|\dto", values[key][0].replace(" ", "")):
             lo, hi = _range_value(values[key][0])
@@ -268,6 +359,8 @@ def _row_to_params(page, table, rows, row_idx, cols, n_header, part, page_no, pr
             else:
                 p.issues.append(f"{key}: {len(vals)} values for {n} conditions")
                 raw = None
+            if raw:  # Infineon footnote mark glued to a value: '151)' is 15 + footnote 1
+                raw = re.sub(r"\s*\d\)$", "", raw) or None
             try:
                 num = parse_number(raw)
             except ValueError:
@@ -281,5 +374,9 @@ def _row_to_params(page, table, rows, row_idx, cols, n_header, part, page_no, pr
             if n > 1:
                 p.issues.append(f"{n} values but {len(cond_lines)} condition lines: pairing unsure")
         p.conditions = re.sub(r"\s*\(see [^)]*\)", "", p.conditions).strip()
+        if p.conditions in ("-", "\u2013"):  # a dash in the conditions column means 'none'
+            p.conditions = ""
         out.append(p)
+    # one row, several symbols with the same limits (IR: TJ and TSTG)
+    out += [replace(p, symbol=sym, issues=list(p.issues)) for sym in extra_symbols for p in list(out)]
     return out
