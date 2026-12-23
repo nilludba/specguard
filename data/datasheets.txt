@@ -7,3 +7,5 @@ IRFI4410Z https://www.mouser.com/datasheet/2/196/Infineon_IRFI4410Z_DS_v01_02_EN
 STL220N6F7 https://www.st.com/resource/en/datasheet/stl220n6f7.pdf
 CSD19536KCS https://www.ti.com/lit/ds/symlink/csd19536kcs.pdf
 PSMN1R0-30YLD https://assets.nexperia.com/documents/data-sheet/PSMN1R0-30YLD.pdf
+UCC27517 https://www.ti.com/lit/ds/symlink/ucc27517.pdf
+2EDN752x https://www.infineon.com/assets/row/public/documents/24/49/infineon-2edn752x-2edn852x-ds--datasheet-en.pdf

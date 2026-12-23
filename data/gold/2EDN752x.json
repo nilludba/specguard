@@ -1,0 +1,166 @@
+{
+ "part": "2EDN752x",
+ "source": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-2edn752x-2edn852x-ds--datasheet-en.pdf",
+ "pages": [
+  15,
+  16
+ ],
+ "pages_note": "5.4 Electrical characteristics, Tables 9-14 (gate driver family 2EDN752x/852x)",
+ "note": "Labeled from poppler's pdftotext -layout output, a PDF library independent of the parser (pdfplumber). Footnote marks like '151)' are read as 15 + footnote 1.",
+ "parameters": [
+  {
+   "symbol": "IVDDQU1",
+   "unit": "mA",
+   "min": 0.5,
+   "typ": 0.7,
+   "max": 1.2
+  },
+  {
+   "symbol": "IVDDQU2",
+   "unit": "mA",
+   "min": 0.3,
+   "typ": 0.48,
+   "max": 0.7
+  },
+  {
+   "symbol": "UVLOON",
+   "unit": "V",
+   "min": 3.9,
+   "typ": 4.2,
+   "max": 4.5
+  },
+  {
+   "symbol": "UVLOOFF",
+   "unit": "V",
+   "min": 3.6,
+   "typ": 3.9,
+   "max": 4.2
+  },
+  {
+   "symbol": "UVLOHYS",
+   "unit": "V",
+   "min": null,
+   "typ": 0.3,
+   "max": null
+  },
+  {
+   "symbol": "UVLOON",
+   "unit": "V",
+   "min": 7.4,
+   "typ": 8.0,
+   "max": 8.6
+  },
+  {
+   "symbol": "UVLOOFF",
+   "unit": "V",
+   "min": 6.5,
+   "typ": 7.0,
+   "max": 7.5
+  },
+  {
+   "symbol": "UVLOHYS",
+   "unit": "V",
+   "min": null,
+   "typ": 1.0,
+   "max": null
+  },
+  {
+   "symbol": "VINH",
+   "unit": "V",
+   "min": 1.98,
+   "typ": 2.1,
+   "max": 2.2
+  },
+  {
+   "symbol": "VINL",
+   "unit": "V",
+   "min": 0.95,
+   "typ": 1.02,
+   "max": 1.1
+  },
+  {
+   "symbol": "RINH",
+   "unit": "kΩ",
+   "min": null,
+   "typ": 400,
+   "max": null
+  },
+  {
+   "symbol": "RINL",
+   "unit": "kΩ",
+   "min": null,
+   "typ": 100,
+   "max": null
+  },
+  {
+   "symbol": "RONSRC",
+   "unit": "Ω",
+   "min": 0.35,
+   "typ": 0.7,
+   "max": 1.2
+  },
+  {
+   "symbol": "ISRCPEAK",
+   "unit": "A",
+   "min": null,
+   "typ": 5.0,
+   "max": null
+  },
+  {
+   "symbol": "RONSNK",
+   "unit": "Ω",
+   "min": 0.28,
+   "typ": 0.55,
+   "max": 1.0
+  },
+  {
+   "symbol": "ISNKPEAK",
+   "unit": "A",
+   "min": null,
+   "typ": -5.0,
+   "max": null
+  },
+  {
+   "symbol": "tPDlh",
+   "unit": "ns",
+   "min": 15,
+   "typ": 17,
+   "max": 23
+  },
+  {
+   "symbol": "tPDhl",
+   "unit": "ns",
+   "min": 15,
+   "typ": 19,
+   "max": 23
+  },
+  {
+   "symbol": "∆tPD",
+   "unit": "ns",
+   "min": null,
+   "typ": null,
+   "max": 2
+  },
+  {
+   "symbol": "tRISE",
+   "unit": "ns",
+   "min": null,
+   "typ": 5.3,
+   "max": 10
+  },
+  {
+   "symbol": "tFAll",
+   "unit": "ns",
+   "min": null,
+   "typ": 4.5,
+   "max": 10
+  },
+  {
+   "symbol": "tPW",
+   "unit": "ns",
+   "min": null,
+   "typ": null,
+   "max": 15
+  }
+ ]
+}

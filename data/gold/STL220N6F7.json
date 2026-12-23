@@ -6,7 +6,7 @@
   3
  ],
  "pages_note": "Absolute maximum ratings, thermal data, electrical characteristics",
- "note": "Labeled from an independent PDF-to-markdown conversion (Firecrawl), checked against the PDF (the converter labels the storage-temperature row Tj; the PDF says Tstg).",
+ "note": "Labeled from an independent PDF-to-markdown conversion (Firecrawl). The storage temperature row is not labeled: the PDF prints one merged 'Tj' symbol cell across both temperature rows, so the storage row has no symbol of its own (an earlier version of this file wrongly labeled it Tstg).",
  "parameters": [
   {
    "symbol": "VDS",
@@ -87,13 +87,6 @@
   },
   {
    "symbol": "Tj",
-   "unit": "°C",
-   "min": -55,
-   "typ": null,
-   "max": 175
-  },
-  {
-   "symbol": "Tstg",
    "unit": "°C",
    "min": -55,
    "typ": null,

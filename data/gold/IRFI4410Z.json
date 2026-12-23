@@ -58,6 +58,13 @@
    "max": 175
   },
   {
+   "symbol": "TSTG",
+   "unit": "°C",
+   "min": -55,
+   "typ": null,
+   "max": 175
+  },
+  {
    "symbol": "RθJC",
    "unit": "°C/W",
    "min": null,

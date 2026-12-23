@@ -1,0 +1,201 @@
+{
+ "part": "UCC27517",
+ "source": "https://www.ti.com/lit/ds/symlink/ucc27517.pdf",
+ "pages": [
+  6,
+  7
+ ],
+ "pages_note": "8.5 Electrical characteristics and 8.6 Switching characteristics (gate driver)",
+ "note": "Labeled from TI's HTML datasheet viewer (independent of the PDF parser). Peak current 'typ ±4 A' is stored as its magnitude.",
+ "parameters": [
+  {
+   "symbol": "IDD(off)",
+   "unit": "µA",
+   "min": 40,
+   "typ": 100,
+   "max": 160
+  },
+  {
+   "symbol": "IDD(off)",
+   "unit": "µA",
+   "min": 25,
+   "typ": 75,
+   "max": 145
+  },
+  {
+   "symbol": "IDD(off)",
+   "unit": "µA",
+   "min": 20,
+   "typ": 60,
+   "max": 115
+  },
+  {
+   "symbol": "VON",
+   "unit": "V",
+   "min": 3.91,
+   "typ": 4.2,
+   "max": 4.5
+  },
+  {
+   "symbol": "VON",
+   "unit": "V",
+   "min": 3.7,
+   "typ": 4.2,
+   "max": 4.65
+  },
+  {
+   "symbol": "VOFF",
+   "unit": "V",
+   "min": 3.45,
+   "typ": 3.9,
+   "max": 4.35
+  },
+  {
+   "symbol": "VDD_H",
+   "unit": "V",
+   "min": 0.2,
+   "typ": 0.3,
+   "max": 0.5
+  },
+  {
+   "symbol": "VIN_H",
+   "unit": "V",
+   "min": null,
+   "typ": 2.2,
+   "max": 2.4
+  },
+  {
+   "symbol": "VIN_L",
+   "unit": "V",
+   "min": 1.0,
+   "typ": 1.2,
+   "max": null
+  },
+  {
+   "symbol": "VIN_HYS",
+   "unit": "V",
+   "min": null,
+   "typ": 1.0,
+   "max": null
+  },
+  {
+   "symbol": "ISRC/SNK",
+   "unit": "A",
+   "min": null,
+   "typ": 4,
+   "max": null
+  },
+  {
+   "symbol": "VDD-VOH",
+   "unit": "mV",
+   "min": null,
+   "typ": 50,
+   "max": 90
+  },
+  {
+   "symbol": "VDD-VOH",
+   "unit": "mV",
+   "min": null,
+   "typ": 60,
+   "max": 130
+  },
+  {
+   "symbol": "VOL",
+   "unit": "mV",
+   "min": null,
+   "typ": 5,
+   "max": 10
+  },
+  {
+   "symbol": "VOL",
+   "unit": "mV",
+   "min": null,
+   "typ": 6,
+   "max": 12
+  },
+  {
+   "symbol": "ROH",
+   "unit": "Ω",
+   "min": null,
+   "typ": 5.0,
+   "max": 7.5
+  },
+  {
+   "symbol": "ROH",
+   "unit": "Ω",
+   "min": null,
+   "typ": 5.0,
+   "max": 11.0
+  },
+  {
+   "symbol": "ROL",
+   "unit": "Ω",
+   "min": null,
+   "typ": 0.5,
+   "max": 1.0
+  },
+  {
+   "symbol": "ROL",
+   "unit": "Ω",
+   "min": null,
+   "typ": 0.6,
+   "max": 1.2
+  },
+  {
+   "symbol": "tR",
+   "unit": "ns",
+   "min": null,
+   "typ": 8,
+   "max": 12
+  },
+  {
+   "symbol": "tR",
+   "unit": "ns",
+   "min": null,
+   "typ": 16,
+   "max": 22
+  },
+  {
+   "symbol": "tF",
+   "unit": "ns",
+   "min": null,
+   "typ": 7,
+   "max": 11
+  },
+  {
+   "symbol": "tF",
+   "unit": "ns",
+   "min": null,
+   "typ": 7,
+   "max": 11
+  },
+  {
+   "symbol": "tD1",
+   "unit": "ns",
+   "min": 4,
+   "typ": 13,
+   "max": 23
+  },
+  {
+   "symbol": "tD1",
+   "unit": "ns",
+   "min": 4,
+   "typ": 15,
+   "max": 26
+  },
+  {
+   "symbol": "tD2",
+   "unit": "ns",
+   "min": 4,
+   "typ": 13,
+   "max": 23
+  },
+  {
+   "symbol": "tD2",
+   "unit": "ns",
+   "min": 4,
+   "typ": 19,
+   "max": 30
+  }
+ ]
+}
