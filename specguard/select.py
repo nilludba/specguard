@@ -12,8 +12,8 @@ import sqlite3
 
 from .units import parse_number, parse_unit
 
-# Same quantity, different names by manufacturer (TI writes BVDSS).
-SYMBOL_ALIASES = {"V(BR)DSS": ["V(BR)DSS", "BVDSS"]}
+# Same quantity, different names by manufacturer (TI writes BVDSS, Nexperia RDSon).
+SYMBOL_ALIASES = {"V(BR)DSS": ["V(BR)DSS", "BVDSS"], "RDS(on)": ["RDS(on)", "RDSon"]}
 
 
 def parse_constraint(text: str) -> tuple[str, str, float, str | None]:

@@ -1,7 +1,7 @@
 import pytest
 
 from specguard.extract import _range_value
-from specguard.units import parse_number, parse_unit
+from specguard.units import clean_text, parse_number, parse_unit
 
 
 def test_absolute_max_value_column():
@@ -27,3 +27,10 @@ def test_units():
     assert parse_unit("K/W") == ("K/W", 1.0)
     assert parse_unit("MHz") == ("Hz", 1e6)
     assert parse_unit("bananas") is None
+
+
+def test_ir_style_text():
+    assert parse_number("\u2013\u2013\u2013") is None           # IR: '–––' = no value
+    assert clean_text("m\uf057\uf020") == "m\u03a9 "            # Symbol-font Ω
+    assert clean_text("Pulsed Drain Current \uf081") == "Pulsed Drain Current "  # footnote glyph dropped
+    assert parse_unit("mV/\u00b0C") == ("V/\u00b0C", 1e-3)

@@ -13,8 +13,22 @@ PREFIXES = {
     "p": 1e-12, "n": 1e-9, "\u03bc": 1e-6, "\u00b5": 1e-6, "u": 1e-6,
     "m": 1e-3, "k": 1e3, "M": 1e6, "G": 1e9,
 }
-BASE_UNITS = {"V", "A", "W", "\u03a9", "F", "C", "s", "S", "J", "Hz", "K/W", "\u00b0C/W", "\u00b0C", "%"}
+BASE_UNITS = {"V", "A", "W", "\u03a9", "F", "C", "s", "S", "J", "Hz", "K/W", "\u00b0C/W", "\u00b0C", "%", "V/\u00b0C", "V/K", "W/\u00b0C"}
 ALIASES = {"Ohm": "\u03a9", "ohm": "\u03a9", "\u2126": "\u03a9", "degC": "\u00b0C"}
+
+
+# Older (IR-style) datasheets use the Symbol font, whose characters land in Unicode's
+# private-use area: U+F057 is Ω, U+F071 θ, U+F044 Δ. Other private-use chars there are
+# circled footnote numbers, which we drop.
+SYMBOL_FONT = {"\uf057": "\u03a9", "\uf071": "\u03b8", "\uf044": "\u0394", "\uf06d": "\u00b5", "\uf020": " "}
+
+
+def clean_text(text: str | None) -> str | None:
+    if text is None:
+        return None
+    for k, v in SYMBOL_FONT.items():
+        text = text.replace(k, v)
+    return "".join(ch for ch in text if not "\ue000" <= ch <= "\uf8ff")
 
 
 def normalize_dashes(text: str) -> str:
@@ -24,11 +38,11 @@ def normalize_dashes(text: str) -> str:
 
 
 def parse_number(text: str | None) -> float | None:
-    """'1.45' -> 1.45, '‑20' -> -20.0, '‑' or '' -> None. Raises ValueError on junk."""
+    """'1.45' -> 1.45, '‑20' -> -20.0, '‑', '–––' or '' -> None. Raises ValueError on junk."""
     if text is None:
         return None
-    text = normalize_dashes(text).strip()
-    if text in ("", "-"):
+    text = normalize_dashes(text).replace(" ", "")
+    if set(text) <= {"-"}:  # '', '-' and IR-style '–––' all mean 'no value'
         return None
     return float(text)
 
