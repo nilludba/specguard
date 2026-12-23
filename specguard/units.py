@@ -28,7 +28,8 @@ def clean_text(text: str | None) -> str | None:
         return None
     for k, v in SYMBOL_FONT.items():
         text = text.replace(k, v)
-    return "".join(ch for ch in text if not "\ue000" <= ch <= "\uf8ff")
+    # also drop control characters ('Tj,\x02Tstg' hid the merged-symbol check)
+    return "".join(ch for ch in text if not "\ue000" <= ch <= "\uf8ff" and (ch >= " " or ch == "\n"))
 
 
 def normalize_dashes(text: str) -> str:

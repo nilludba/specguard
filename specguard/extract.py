@@ -60,6 +60,27 @@ def _map_header(rows: list[list]) -> tuple[dict[str, int], int]:
     return {}, 0
 
 
+def _align_to_data(table, cols: dict[str, int], n_header: int) -> dict[str, int]:
+    """ST draws header cells and data cells on different grids: 'Symbol' sits in grid
+    column 1 while the symbols sit in a wider cell starting at column 0. Map each header
+    to the data column whose cell lies under the header's x centre."""
+    if any(r.cells[col] for col in cols.values() for r in table.rows[n_header:]):
+        return cols  # some header column holds data: the grids agree (TI merges only Min/Typ/Max)
+    out = {}
+    for key, col in cols.items():
+        hdr = next((r.cells[col] for r in table.rows[:n_header] if r.cells[col]), None)
+        out[key] = col
+        if hdr is None:
+            continue
+        x = (hdr[0] + hdr[2]) / 2
+        for r in table.rows[n_header:]:
+            j = next((j for j, b in enumerate(r.cells) if b and b[0] <= x <= b[2]), None)
+            if j is not None:
+                out[key] = j
+                break
+    return out
+
+
 def text_with_subscripts(chars: list[dict]) -> list[str]:
     """Rebuild lines like 'VGS=0 V' from PDF characters.
 
@@ -190,6 +211,21 @@ def _condition_lines(page, table, row_idx, cols) -> list[str]:
     return [t for t in lines if t]
 
 
+def _merged_from_above(table, row_idx: int, col: int) -> bool:
+    """True if this row's cell in `col` is covered by a cell that starts in a row above.
+    pdfplumber returns None both for that and for a cell it could not see, so the
+    geometry decides. Without this, a row with no printed symbol (TI 'Peak pullup
+    current') took the symbol of the row above."""
+    xs = [r.cells[col] for r in table.rows if r.cells[col]]
+    cells = [c for c in table.rows[row_idx].cells if c]
+    if not xs or not cells:
+        return False
+    top = min(c[1] for c in cells)
+    y = (top + min(c[3] for c in cells)) / 2
+    bbox = _covering_bbox(table, (xs[0][0] + xs[0][2]) / 2, y)
+    return bool(bbox) and bbox[1] < top - 1
+
+
 def _range_value(text: str) -> tuple[str | None, str | None]:
     """Single 'Value' column of absolute maximum ratings: '±20' -> (-20, 20),
     '-55 to 175' -> (-55, 175), '100' -> (None, 100): the value is a maximum."""
@@ -240,6 +276,7 @@ def extract(pdf_path: str, part: str) -> list[Parameter]:
                     cols, n_header = last[0], 0  # table continued without its header row
                 if not cols:
                     continue  # not a parameter table (e.g. ordering info)
+                cols = _align_to_data(table, cols, n_header)
                 last = (cols, len(rows[0]))
                 prev: dict = {}
                 for row_idx in range(n_header, len(rows)):
@@ -274,6 +311,8 @@ def _row_to_params(page, table, rows, row_idx, cols, n_header, part, page_no, pr
         raw = cell("symbol")
         if raw is None:
             symbol, name = prev.get("symbol", ""), prev.get("name", "")
+            if not _merged_from_above(table, row_idx, cols["symbol"]):
+                row_issues.append("no symbol printed; symbol of the row above used")
         else:
             # 'R\nDS(on)': the newline is a subscript. ' (1)' is a footnote mark.
             symbol = re.sub(r"\s+", "", re.sub(r"\s+(\(\d+\))+", "", raw))
@@ -291,7 +330,7 @@ def _row_to_params(page, table, rows, row_idx, cols, n_header, part, page_no, pr
                 name = " ".join(_split(cell("name")))
             else:  # Infineon: name is printed left of the table
                 top, bottom = table.rows[row_idx].bbox[1], table.rows[row_idx].bbox[3]
-                name = " ".join((page.crop((0, top, table.bbox[0], bottom)).extract_text() or "").split())
+                name = " ".join(text_with_subscripts(_chars_in(page, (0, top, table.bbox[0], bottom))))
     else:  # no 'Symbol' header: TI or IR style
         name_cell = row[cols["name"]]
         sym_col = next((j for j in range(cols["name"]) if row[j]), None)
@@ -303,10 +342,15 @@ def _row_to_params(page, table, rows, row_idx, cols, n_header, part, page_no, pr
             if sym_col is None and cols["name"] > 0 and row[0] is None:
                 # IR: merged symbol cell, so same symbol as the row above, new name
                 symbol, name = prev.get("symbol", ""), " ".join(_split(name_cell))
+                if not _merged_from_above(table, row_idx, 0):
+                    row_issues.append("no symbol printed; symbol of the row above used")
             else:
                 symbol, name = _split_symbol_name(_chars_in(page, table.rows[row_idx].cells[col]))
         else:
             symbol, name = prev.get("symbol", ""), prev.get("name", "")
+            if not _merged_from_above(table, row_idx, 0):
+                row_issues.append("no symbol printed; symbol of the row above used")
+    symbol = re.sub(r"\s+", "", symbol)
     name = re.sub(r"\(\d+\)|\s*\d\)", "", name).strip()  # footnotes '(1)' and '1)'
 
     if not symbol:
