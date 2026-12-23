@@ -102,6 +102,19 @@ Found while running on Infineon BSC014N06NS, each now handled in code:
    land in one cell. Each number goes to the nearest Min/Typ/Max header by x position.
    A lone number (`1`) in such a cell was first read as Min, which made 13 wrong values
    look verified. Rule now: merged value cell → always use positions.
+10. **IR layout: Symbol font.** Ω, θ and Δ are stored as private-use characters
+    (U+F057, U+F071, U+F044); `–––` means no value; `± 30` sits in the Max column.
+11. **IR layout: conditions in the symbol cell** (`ID @ TC = 25°C`): split at `@`.
+12. **IR layout: a table continues without its header.** If a header-less table has
+    the same column count as the previous parameter table on the page, it reuses
+    that table's column map.
+13. **Text leaking from neighbour rows.** `page.crop()` keeps characters that only
+    touch the box, so `Qgd` read as `Qggds`. Cell text now uses only characters whose
+    centre lies inside the cell.
+14. **Section titles vs merged rows.** A row with all value cells merged (`None`)
+    is either a title like `DYNAMIC CHARACTERISTICS` (one filled cell: skip) or a
+    parameter sharing the values above (ST `Tstg`: carry the values down). If the
+    symbol is merged too, we cannot know it, so the row is `needs_review`.
 
 ## 5. Scaling it up (system design)
 

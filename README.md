@@ -38,9 +38,11 @@ flowchart LR
    robot motor driver: `V(BR)DSS ≥ 40 V` and `RDS(on) ≤ 3 mΩ`. Only guaranteed
    min/max values count, never typical ones.
 
-Works on three manufacturer layouts: Infineon (name and conditions outside the
-table), ST (merged cells, footnote marks) and TI (no Symbol column, no vertical
-lines, so Min/Typ/Max are told apart by x position).
+Works on five table layouts from four manufacturers: Infineon OptiMOS (name and
+conditions outside the table), older Infineon/IR (Symbol-font glyphs, conditions in
+the symbol cell, headerless continuation tables), ST (merged cells, footnote marks),
+TI (no Symbol column, no vertical lines, so Min/Typ/Max are told apart by x position)
+and Nexperia.
 
 ## Example
 
@@ -70,21 +72,28 @@ CSD18540Q5B
 
 Extraction is scored against values labeled by hand (`data/gold/`):
 
-| Datasheet | Labeled values | Precision | Recall | Verified but wrong |
+| Datasheet | Manufacturer / layout | Labeled values | Correct | Verified but wrong |
 |---|---|---|---|---|
-| Infineon BSC014N06NS (p. 5) | 19 | 1.00 | 1.00 | 0 |
-| ST STL110N10F7 (p. 2–3) | 35 | 1.00 | 0.97 | 0 |
-| TI CSD18540Q5B (p. 3) | 26 | 1.00 | 1.00 | 0 |
-| **Total** | **80** | **1.00** | **0.99** | **0** |
+| BSC014N06NS | Infineon (OptiMOS) | 19 | 19 | 0 |
+| IRFI4410Z | Infineon (older IR layout) | 39 | 38 | 0 |
+| STL110N10F7 | ST | 35 | 35 | 0 |
+| STL220N6F7 | ST | 34 | 33 | 0 |
+| CSD18540Q5B | TI | 26 | 26 | 0 |
+| CSD19536KCS | TI | 25 | 25 | 0 |
+| PSMN1R0-30YLD | Nexperia | 14 | 14 | 0 |
+| **Total** | **4 manufacturers, 5 layouts** | **192** | **190 (99%)** | **0** |
 
-ST and TI labels come from sources independent of the PDF parser (TI's HTML
-datasheet, a separate PDF-to-markdown converter). The one miss is ST's `Tstg`, which
-shares a merged value cell with `TJ`.
+Run it yourself: `python scripts/fetch.py && python scripts/benchmark.py`.
+Labels for every sheet except the first come from sources independent of the PDF
+parser (TI's HTML datasheet, a separate PDF-to-markdown converter). Both misses are
+one cell that holds two symbols (TJ and TSTG); they are flagged or skipped, never
+stored as verified.
 
 How we got here: the first version, built on Infineon only, extracted **0** values
 from the TI datasheet, and an early fix produced **13 wrong values marked
-verified**. Both are documented in [the log](docs/LEARNING_LOG.md). Three
-datasheets is still a small benchmark.
+verified**. Adding the older IR layout later exposed neighbour-row text leaking into
+cells. Each of these was caught by the benchmark and is described in
+[the log](docs/LEARNING_LOG.md). Seven MOSFET datasheets is still a modest benchmark.
 
 ## Run it
 
@@ -108,10 +117,12 @@ streamlit run app.py                         # GUI
 
 ## Roadmap
 
-- [x] Benchmark on Infineon, ST and TI layouts
+- [x] Benchmark: 7 datasheets, 4 manufacturers, 192 hand-labeled values
 - [x] Part selection with worst-case limits
 - [x] Optional LLM fallback (grounded, always needs review)
 - [x] GUI (Streamlit)
-- [ ] Benchmark: 10+ datasheets, other device types (gate drivers, sensors)
+- [ ] Other device types (gate drivers, sensors) and onsemi/Vishay MOSFETs
+- [ ] Split cells holding two symbols (TJ / TSTG) into two parameters
+- [ ] Label Nexperia's characteristics pages (5–6)
 - [ ] Measure the LLM fallback on the benchmark (needs an API key)
 - [ ] TI absolute maximum ratings table (page 1, no Symbol header: currently skipped)

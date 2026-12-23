@@ -50,3 +50,25 @@ trusted alone, tested with a fake client, not yet measured), Streamlit GUI.
 **Known limits:** TI's absolute maximum table on page 1 has no Symbol header and
 is skipped (the LLM fallback flags that page). The fallback trigger also fires on
 some chart and drawing pages.
+
+## 2026-12-23 – Day 2: seven datasheets
+
+**Added** an older IR-style Infineon sheet (IRFI4410Z), a second ST and TI sheet, and
+Nexperia (PSMN1R0-30YLD). onsemi was skipped: its site only served an HTML page.
+
+**What broke on the IR sheet:** Symbol-font glyphs instead of Ω/θ/Δ, `–––` for empty,
+`± 30` in a Max column, conditions inside the symbol cell, and a whole table that
+continued without a header (silently skipped). After fixing those, cell text from
+neighbour rows leaked in (`Qgd` → `Qggds`, `Ciss` → `Cfiss`), and those values were
+marked verified. Cause: `crop()` keeps characters that only touch the cell. Fix:
+use characters whose centre is inside the cell.
+
+**A fix that made things worse:** carrying merged value cells down (for ST `Tstg`)
+made TI section titles inherit values, and made an ST row with a merged symbol
+appear as a second `Tj`. 3 wrong values marked verified. Fixed by treating
+one-cell rows as titles and flagging rows that inherit symbol and values together.
+
+**Result:** 190/192 correct across 7 datasheets, 0 verified-but-wrong.
+
+**Lesson:** every fix for one layout broke another. Without the benchmark, each
+regression would have gone unnoticed.
