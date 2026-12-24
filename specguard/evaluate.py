@@ -22,7 +22,8 @@ def _close(a, b) -> bool:
 
 
 def _gold_to_base(g: dict) -> dict:
-    scale = parse_unit(g["unit"])[1]
+    parsed = parse_unit(g["unit"])
+    scale = parsed[1] if parsed else 1.0  # unknown unit (mT, ppm/K): compare printed numbers
     return {**g, **{k: None if g[k] is None else g[k] * scale for k in ("min", "typ", "max")}}
 
 

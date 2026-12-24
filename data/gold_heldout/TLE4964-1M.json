@@ -1,0 +1,306 @@
+{
+ "part": "TLE4964-1M",
+ "source": "https://www.infineon.com/assets/row/public/documents/30/49/infineon-tle4964-1m-datasheet-en.pdf",
+ "pages": [
+  10,
+  11,
+  12
+ ],
+ "note": "HELD-OUT v3 (sensors): labeled from poppler pdftotext -layout before SpecGuard was ever run on this datasheet; labels committed before the first run. Rows with no printed symbol, and limits given as an expression (e.g. 0.7 * (V+)), are not labeled. Infineon Hall switch.",
+ "parameters": [
+  {
+   "symbol": "VDD",
+   "unit": "V",
+   "min": -18,
+   "typ": null,
+   "max": 32
+  },
+  {
+   "symbol": "VDD",
+   "unit": "V",
+   "min": null,
+   "typ": null,
+   "max": 42
+  },
+  {
+   "symbol": "VQ",
+   "unit": "V",
+   "min": -0.5,
+   "typ": null,
+   "max": 32
+  },
+  {
+   "symbol": "IQ",
+   "unit": "mA",
+   "min": -70,
+   "typ": null,
+   "max": null
+  },
+  {
+   "symbol": "TJ",
+   "unit": "°C",
+   "min": -40,
+   "typ": null,
+   "max": 155
+  },
+  {
+   "symbol": "TJ",
+   "unit": "°C",
+   "min": null,
+   "typ": null,
+   "max": 165
+  },
+  {
+   "symbol": "TJ",
+   "unit": "°C",
+   "min": null,
+   "typ": null,
+   "max": 175
+  },
+  {
+   "symbol": "TJ",
+   "unit": "°C",
+   "min": null,
+   "typ": null,
+   "max": 195
+  },
+  {
+   "symbol": "TS",
+   "unit": "°C",
+   "min": -40,
+   "typ": null,
+   "max": 150
+  },
+  {
+   "symbol": "RthJA",
+   "unit": "K/W",
+   "min": null,
+   "typ": null,
+   "max": 300
+  },
+  {
+   "symbol": "RthJL",
+   "unit": "K/W",
+   "min": null,
+   "typ": null,
+   "max": 100
+  },
+  {
+   "symbol": "VESD",
+   "unit": "kV",
+   "min": -7,
+   "typ": null,
+   "max": 7
+  },
+  {
+   "symbol": "VESD",
+   "unit": "kV",
+   "min": -1,
+   "typ": null,
+   "max": 1
+  },
+  {
+   "symbol": "VESD",
+   "unit": "kV",
+   "min": -15,
+   "typ": null,
+   "max": 15
+  },
+  {
+   "symbol": "VDD",
+   "unit": "V",
+   "min": 3.0,
+   "typ": null,
+   "max": 32
+  },
+  {
+   "symbol": "VQ",
+   "unit": "V",
+   "min": -0.3,
+   "typ": null,
+   "max": 32
+  },
+  {
+   "symbol": "TJ",
+   "unit": "°C",
+   "min": -40,
+   "typ": null,
+   "max": 170
+  },
+  {
+   "symbol": "IQ",
+   "unit": "mA",
+   "min": 0,
+   "typ": null,
+   "max": 25
+  },
+  {
+   "symbol": "fSW",
+   "unit": "kHz",
+   "min": 0,
+   "typ": null,
+   "max": 10
+  },
+  {
+   "symbol": "IS",
+   "unit": "mA",
+   "min": 1.1,
+   "typ": 1.6,
+   "max": 2.5
+  },
+  {
+   "symbol": "ISR",
+   "unit": "mA",
+   "min": null,
+   "typ": 0.05,
+   "max": 1
+  },
+  {
+   "symbol": "VQSAT",
+   "unit": "V",
+   "min": null,
+   "typ": 0.2,
+   "max": 0.5
+  },
+  {
+   "symbol": "VQSAT",
+   "unit": "V",
+   "min": null,
+   "typ": 0.24,
+   "max": 0.6
+  },
+  {
+   "symbol": "IQLEAK",
+   "unit": "µA",
+   "min": null,
+   "typ": null,
+   "max": 10
+  },
+  {
+   "symbol": "IQLIMIT",
+   "unit": "mA",
+   "min": 30,
+   "typ": 56,
+   "max": 70
+  },
+  {
+   "symbol": "tf",
+   "unit": "µs",
+   "min": 0.17,
+   "typ": 0.4,
+   "max": 1
+  },
+  {
+   "symbol": "tr",
+   "unit": "µs",
+   "min": 0.4,
+   "typ": 0.5,
+   "max": 1
+  },
+  {
+   "symbol": "tQJ",
+   "unit": "µs",
+   "min": null,
+   "typ": 0.35,
+   "max": 1
+  },
+  {
+   "symbol": "td",
+   "unit": "µs",
+   "min": 12,
+   "typ": 15,
+   "max": 30
+  },
+  {
+   "symbol": "tPON",
+   "unit": "µs",
+   "min": null,
+   "typ": 80,
+   "max": 150
+  },
+  {
+   "symbol": "fOSC",
+   "unit": "kHz",
+   "min": null,
+   "typ": 350,
+   "max": null
+  },
+  {
+   "symbol": "BOP",
+   "unit": "mT",
+   "min": 13.5,
+   "typ": 19.4,
+   "max": 25.3
+  },
+  {
+   "symbol": "BOP",
+   "unit": "mT",
+   "min": 12.5,
+   "typ": 18.0,
+   "max": 23.5
+  },
+  {
+   "symbol": "BOP",
+   "unit": "mT",
+   "min": 10.2,
+   "typ": 14.9,
+   "max": 19.6
+  },
+  {
+   "symbol": "BRP",
+   "unit": "mT",
+   "min": 9.1,
+   "typ": 13.5,
+   "max": 17.9
+  },
+  {
+   "symbol": "BRP",
+   "unit": "mT",
+   "min": 8.4,
+   "typ": 12.5,
+   "max": 16.6
+  },
+  {
+   "symbol": "BRP",
+   "unit": "mT",
+   "min": 6.7,
+   "typ": 10.3,
+   "max": 13.9
+  },
+  {
+   "symbol": "BHYS",
+   "unit": "mT",
+   "min": 4.4,
+   "typ": 5.9,
+   "max": 8.0
+  },
+  {
+   "symbol": "BHYS",
+   "unit": "mT",
+   "min": 4.1,
+   "typ": 5.5,
+   "max": 7.5
+  },
+  {
+   "symbol": "BHYS",
+   "unit": "mT",
+   "min": 3.4,
+   "typ": 4.6,
+   "max": 6.3
+  },
+  {
+   "symbol": "BNeff",
+   "unit": "µT",
+   "min": null,
+   "typ": 62,
+   "max": null
+  },
+  {
+   "symbol": "TC",
+   "unit": "ppm/K",
+   "min": null,
+   "typ": -1200,
+   "max": null
+  }
+ ]
+}

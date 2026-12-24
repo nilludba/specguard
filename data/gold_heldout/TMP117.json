@@ -1,0 +1,102 @@
+{
+ "part": "TMP117",
+ "source": "https://www.ti.com/lit/ds/symlink/tmp117.pdf",
+ "pages": [
+  6,
+  7
+ ],
+ "note": "HELD-OUT v3 (sensors): labeled from poppler pdftotext -layout before SpecGuard was ever run on this datasheet; labels committed before the first run. Rows with no printed symbol, and limits given as an expression (e.g. 0.7 * (V+)), are not labeled. TI temperature sensor; most accuracy rows print no symbol and are not labeled.",
+ "parameters": [
+  {
+   "symbol": "IIN",
+   "unit": "µA",
+   "min": -0.1,
+   "typ": null,
+   "max": 0.1
+  },
+  {
+   "symbol": "VOL",
+   "unit": "V",
+   "min": 0,
+   "typ": null,
+   "max": 0.4
+  },
+  {
+   "symbol": "IQ_ACTIVE",
+   "unit": "µA",
+   "min": null,
+   "typ": 135,
+   "max": 220
+  },
+  {
+   "symbol": "IQ",
+   "unit": "µA",
+   "min": null,
+   "typ": 3.5,
+   "max": 5
+  },
+  {
+   "symbol": "IQ",
+   "unit": "µA",
+   "min": null,
+   "typ": 16,
+   "max": 22
+  },
+  {
+   "symbol": "IQ",
+   "unit": "µA",
+   "min": null,
+   "typ": 15,
+   "max": null
+  },
+  {
+   "symbol": "ISB",
+   "unit": "µA",
+   "min": null,
+   "typ": 1.25,
+   "max": 3.1
+  },
+  {
+   "symbol": "ISD",
+   "unit": "µA",
+   "min": null,
+   "typ": 0.15,
+   "max": 0.5
+  },
+  {
+   "symbol": "ISD",
+   "unit": "µA",
+   "min": null,
+   "typ": null,
+   "max": 5
+  },
+  {
+   "symbol": "ISD",
+   "unit": "µA",
+   "min": null,
+   "typ": 17,
+   "max": null
+  },
+  {
+   "symbol": "IEE",
+   "unit": "µA",
+   "min": null,
+   "typ": 240,
+   "max": null
+  },
+  {
+   "symbol": "VPOR",
+   "unit": "V",
+   "min": null,
+   "typ": 1.6,
+   "max": null
+  },
+  {
+   "symbol": "tRESET",
+   "unit": "ms",
+   "min": null,
+   "typ": 1.5,
+   "max": null
+  }
+ ]
+}

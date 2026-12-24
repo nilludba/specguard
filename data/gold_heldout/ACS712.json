@@ -1,0 +1,179 @@
+{
+ "part": "ACS712",
+ "source": "https://www.allegromicro.com/-/media/files/datasheets/acs712-datasheet.pdf",
+ "pages": [
+  2,
+  5
+ ],
+ "note": "HELD-OUT v3 (sensors): labeled from poppler pdftotext -layout before SpecGuard was ever run on this datasheet; labels committed before the first run. Rows with no printed symbol, and limits given as an expression (e.g. 0.7 * (V+)), are not labeled. Allegro Hall-effect current sensor. A single 'Rating'/'Value' is stored as max, as in the rest of the benchmark.",
+ "parameters": [
+  {
+   "symbol": "VCC",
+   "unit": "V",
+   "min": null,
+   "typ": null,
+   "max": 8
+  },
+  {
+   "symbol": "VRCC",
+   "unit": "V",
+   "min": null,
+   "typ": null,
+   "max": -0.1
+  },
+  {
+   "symbol": "VIOUT",
+   "unit": "V",
+   "min": null,
+   "typ": null,
+   "max": 8
+  },
+  {
+   "symbol": "VRIOUT",
+   "unit": "V",
+   "min": null,
+   "typ": null,
+   "max": -0.1
+  },
+  {
+   "symbol": "IIOUT(Source)",
+   "unit": "mA",
+   "min": null,
+   "typ": null,
+   "max": 3
+  },
+  {
+   "symbol": "IIOUT(Sink)",
+   "unit": "mA",
+   "min": null,
+   "typ": null,
+   "max": 10
+  },
+  {
+   "symbol": "IP",
+   "unit": "A",
+   "min": null,
+   "typ": null,
+   "max": 100
+  },
+  {
+   "symbol": "TA",
+   "unit": "°C",
+   "min": -40,
+   "typ": null,
+   "max": 85
+  },
+  {
+   "symbol": "TJ(max)",
+   "unit": "°C",
+   "min": null,
+   "typ": null,
+   "max": 165
+  },
+  {
+   "symbol": "Tstg",
+   "unit": "°C",
+   "min": -65,
+   "typ": null,
+   "max": 170
+  },
+  {
+   "symbol": "VCC",
+   "unit": "V",
+   "min": 4.5,
+   "typ": 5.0,
+   "max": 5.5
+  },
+  {
+   "symbol": "ICC",
+   "unit": "mA",
+   "min": null,
+   "typ": 10,
+   "max": 13
+  },
+  {
+   "symbol": "CLOAD",
+   "unit": "nF",
+   "min": null,
+   "typ": null,
+   "max": 10
+  },
+  {
+   "symbol": "RLOAD",
+   "unit": "kΩ",
+   "min": 4.7,
+   "typ": null,
+   "max": null
+  },
+  {
+   "symbol": "RPRIMARY",
+   "unit": "mΩ",
+   "min": null,
+   "typ": 1.2,
+   "max": null
+  },
+  {
+   "symbol": "tr",
+   "unit": "µs",
+   "min": null,
+   "typ": 3.5,
+   "max": null
+  },
+  {
+   "symbol": "f",
+   "unit": "kHz",
+   "min": null,
+   "typ": 80,
+   "max": null
+  },
+  {
+   "symbol": "ELIN",
+   "unit": "%",
+   "min": null,
+   "typ": 1.5,
+   "max": null
+  },
+  {
+   "symbol": "ESYM",
+   "unit": "%",
+   "min": 98,
+   "typ": 100,
+   "max": 102
+  },
+  {
+   "symbol": "tPO",
+   "unit": "µs",
+   "min": null,
+   "typ": 35,
+   "max": null
+  },
+  {
+   "symbol": "RF(INT)",
+   "unit": "kΩ",
+   "min": null,
+   "typ": 1.7,
+   "max": null
+  },
+  {
+   "symbol": "TA",
+   "unit": "°C",
+   "min": -40,
+   "typ": null,
+   "max": 85
+  },
+  {
+   "symbol": "RθJL",
+   "unit": "°C/W",
+   "min": null,
+   "typ": null,
+   "max": 5
+  },
+  {
+   "symbol": "RθJA",
+   "unit": "°C/W",
+   "min": null,
+   "typ": null,
+   "max": 23
+  }
+ ]
+}

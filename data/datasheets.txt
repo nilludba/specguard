@@ -15,3 +15,6 @@ UCC27211 https://www.ti.com/lit/ds/symlink/ucc27211.pdf
 SiR622DP https://www.vishay.com/docs/75758/sir622dp.pdf
 TPH1R306PL https://toshiba.semicon-storage.com/info/TPH1R306PL_datasheet_en_20191018.pdf?did=30818&prodName=TPH1R306PL
 NTTFS5826NL https://www.mouser.com/datasheet/2/308/NTTFS5826NL_D-1814146.pdf
+TLE4964-1M https://www.infineon.com/assets/row/public/documents/30/49/infineon-tle4964-1m-datasheet-en.pdf
+ACS712 https://www.allegromicro.com/-/media/files/datasheets/acs712-datasheet.pdf
+TMP117 https://www.ti.com/lit/ds/symlink/tmp117.pdf
