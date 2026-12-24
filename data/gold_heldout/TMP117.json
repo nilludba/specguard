@@ -5,7 +5,7 @@
   6,
   7
  ],
- "note": "HELD-OUT v3 (sensors): labeled from poppler pdftotext -layout before SpecGuard was ever run on this datasheet; labels committed before the first run. Rows with no printed symbol, and limits given as an expression (e.g. 0.7 * (V+)), are not labeled. TI temperature sensor; most accuracy rows print no symbol and are not labeled.",
+ "note": "HELD-OUT v3 (sensors): labeled from poppler pdftotext -layout before SpecGuard was ever run on this datasheet; labels committed before the first run. Rows with no printed symbol, and limits given as an expression (e.g. 0.7 * (V+)), are not labeled. TI temperature sensor; most accuracy rows print no symbol and are not labeled. Correction after the blind run: the two-wire timing table on page 7 was missed in the first labeling (my pdftotext read was cut off); its rows with a symbol and numeric limits were added. Rows with an expression ('20 × (V+/5.5)') or a compound symbol ('tF, tR – SCL') stay unlabeled. Blind result as scored: 71/79, 11 verified-but-wrong; 3 of those 11 were correct values missing from the labels.",
  "parameters": [
   {
    "symbol": "IIN",
@@ -97,6 +97,83 @@
    "min": null,
    "typ": 1.5,
    "max": null
+  },
+  {
+   "symbol": "fSCL",
+   "unit": "kHz",
+   "min": 1,
+   "typ": null,
+   "max": 400
+  },
+  {
+   "symbol": "tBUF",
+   "unit": "ns",
+   "min": 1300,
+   "typ": null,
+   "max": null
+  },
+  {
+   "symbol": "tHD;STA",
+   "unit": "ns",
+   "min": 600,
+   "typ": null,
+   "max": null
+  },
+  {
+   "symbol": "tSU;STA",
+   "unit": "ns",
+   "min": 600,
+   "typ": null,
+   "max": null
+  },
+  {
+   "symbol": "tSU;STO",
+   "unit": "ns",
+   "min": 600,
+   "typ": null,
+   "max": null
+  },
+  {
+   "symbol": "tHD;DAT",
+   "unit": "ns",
+   "min": 0,
+   "typ": null,
+   "max": null
+  },
+  {
+   "symbol": "tVD;DAT",
+   "unit": "µs",
+   "min": null,
+   "typ": null,
+   "max": 0.9
+  },
+  {
+   "symbol": "tSU;DAT",
+   "unit": "ns",
+   "min": 100,
+   "typ": null,
+   "max": null
+  },
+  {
+   "symbol": "tLOW",
+   "unit": "ns",
+   "min": 1300,
+   "typ": null,
+   "max": null
+  },
+  {
+   "symbol": "tHIGH",
+   "unit": "ns",
+   "min": 600,
+   "typ": null,
+   "max": null
+  },
+  {
+   "symbol": "tR",
+   "unit": "ns",
+   "min": null,
+   "typ": null,
+   "max": 1000
   }
  ]
 }
