@@ -140,7 +140,11 @@ Found while running on Infineon BSC014N06NS, each now handled in code:
   `pdftotext`), so the parser is never graded against its own reading.
 
 Held-out v1 showed the gap: development 241/241, held-out 68/114 with 15
-verified-but-wrong.
+verified-but-wrong. Held-out v2 (three new manufacturers): 89/141, 4 verified-but-wrong.
+
+**Unreadable glyphs.** Some PDFs use fonts with no Unicode map; pdfplumber writes
+`(cid:N)`. The same N means different characters in different PDFs, so SpecGuard does not
+guess: any `(cid:` in a symbol or unit makes the row `needs_review`.
 
 ## 6. Scaling it up (system design)
 

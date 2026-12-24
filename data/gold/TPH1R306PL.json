@@ -5,7 +5,7 @@
   2,
   3
  ],
- "note": "HELD-OUT v2: labeled from poppler pdftotext -layout before SpecGuard was ever run on this datasheet; labels committed before the first run. Rows with no printed symbol are not labeled. The degree sign is a missing glyph in this PDF; temperatures are °C.",
+ "note": "Former held-out set v2 (2026-12-25): labeled from poppler pdftotext -layout before SpecGuard was ever run on this datasheet; labels committed before the first run. Rows with no printed symbol are not labeled. The degree sign is a missing glyph in this PDF; temperatures are °C. First blind result: 24/36, 0 verified-but-wrong. Used for fixing since, so now development data.",
  "parameters": [
   {
    "symbol": "VDSS",

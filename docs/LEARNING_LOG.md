@@ -99,3 +99,23 @@ are now development data. The next honest number needs a new held-out set.
 
 **Lesson:** a score on data you tuned on is not a result. The held-out number (60%) is
 the one to quote, together with how it was fixed.
+
+## 2026-12-25 – Day 3: held-out v2, three new manufacturers
+
+Vishay SiR622DP, Toshiba TPH1R306PL, onsemi NTTFS5826NL: labeled from `pdftotext`,
+labels committed, then one run. **89/141 correct (63%), 4 wrong values marked verified.**
+v1 was 60% with 15. Recall on new layouts did not improve, but trusted errors dropped a lot.
+
+**Causes:** onsemi's font has no Unicode map, so θ, Ψ, µ and Ω came out as `(cid:N)`
+(and one of those got stored as verified); Vishay's `ΔVDS/TJ` came out as `ΔV/TDSJ`
+(interleaved subscripts in the symbol cell); new header words `Rating` and `Limit`;
+onsemi splits one table into one small table per row; `TJ, Tstg` in one cell; Vishay
+footnote letters after values (`12.6 b, c`).
+
+**A fix that regressed:** matching continuation tables by x position broke the IR sheet
+(12 values lost). Fixed by keeping index matching when the column count is unchanged.
+
+**Decision:** I do not guess what `(cid:N)` means. In this PDF `(cid:4)A` is µA, but the
+text alone cannot prove it, and mA vs µA is a 1000× error. Those rows stay needs_review.
+
+**After fixes:** 18 datasheets, 488/496, 0 verified-but-wrong. v2 is now development data.

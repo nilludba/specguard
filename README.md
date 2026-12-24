@@ -75,37 +75,26 @@ parser (TI's HTML datasheet, poppler's `pdftotext`, a separate PDF-to-markdown
 converter). The number that matters most is **verified but wrong**: a wrong value the
 tool marks as trustworthy. The goal is 0.
 
-**Held-out test (the honest number).** Three datasheets SpecGuard had never seen were
-labeled and committed *before* the first run (see the git history):
+**Held-out tests (the honest numbers).** Datasheets SpecGuard had never seen, labeled and
+committed *before* the first run (see the git history), run once, recorded as-is:
 
-| Held-out v1 (2026-12-23) | Labeled | Correct | Verified but wrong |
-|---|---|---|---|
-| Infineon IPT015N10N5, ST STL8N10F7, TI UCC27211 | 114 | **68 (60%)** | **15** |
+| Blind run | Datasheets | Labeled | Correct | Verified but wrong |
+|---|---|---|---|---|
+| v1 (2026-12-23) | Infineon IPT015N10N5, ST STL8N10F7, TI UCC27211 | 114 | 68 (60%) | 15 |
+| v2 (2026-12-25) | Vishay SiR622DP, Toshiba TPH1R306PL, onsemi NTTFS5826NL | 141 | 89 (63%) | 4 |
 
-The first run even crashed. The development set at that time scored 241/241, so the
-extractor was overfitted to the datasheets it was tuned on. The failures came from 5
-general bugs (e.g. a row with no printed symbol took the symbol of the row above),
-all fixed; see [the log](docs/LEARNING_LOG.md). Those 3 sheets were then moved into
-the development set, so a new held-out set is needed for the next honest number
-(`data/gold_heldout/`).
+Recall on unseen layouts is still about 60%: every new manufacturer brings new table
+quirks. But wrong values marked as trustworthy fell from 15 to 4, so the safety design
+generalises better than the extraction. After each blind run the causes were fixed and
+those sheets moved into the development set, so the next honest number needs a new
+held-out set (`data/gold_heldout/`).
 
-**Development set** (the extractor was tuned on these, so expect this to be optimistic):
-
-| Datasheet | Type | Manufacturer / layout | Labeled | Correct | Verified but wrong |
-|---|---|---|---|---|---|
-| BSC014N06NS | MOSFET | Infineon OptiMOS | 19 | 19 | 0 |
-| IPT015N10N5 | MOSFET | Infineon OptiMOS 5 | 36 | 34 | 0 |
-| IRFI4410Z | MOSFET | Infineon (older IR layout) | 40 | 40 | 0 |
-| 2EDN752x | gate driver | Infineon EiceDRIVER | 22 | 22 | 0 |
-| STL110N10F7 | MOSFET | ST | 35 | 35 | 0 |
-| STL220N6F7 | MOSFET | ST | 33 | 33 | 0 |
-| STL8N10F7 | MOSFET | ST (offset header grid) | 34 | 33 | 0 |
-| CSD18540Q5B | MOSFET | TI | 26 | 26 | 0 |
-| CSD19536KCS | MOSFET | TI | 25 | 25 | 0 |
-| UCC27517 | gate driver | TI | 27 | 27 | 0 |
-| UCC27211 | gate driver | TI | 44 | 44 | 0 |
-| PSMN1R0-30YLD | MOSFET | Nexperia | 14 | 14 | 0 |
-| **Total** | | **12 datasheets, 4 manufacturers** | **355** | **352 (99%)** | **0** |
+**Development set** (the extractor was tuned on these, so this is optimistic):
+18 datasheets, 7 manufacturers (Infineon, ST, TI, Nexperia, Vishay, Toshiba, onsemi),
+MOSFETs and gate drivers: **488 of 496 values correct, 0 verified but wrong.**
+The 8 misses: 7 onsemi values whose units or symbols use glyphs the PDF font does not
+map to text (`(cid:N)`, e.g. µ vs m: a guess could be off by 1000×), so they are marked
+`needs_review`, and one storage-temperature row that prints no symbol of its own.
 
 Run it yourself: `python scripts/fetch.py && python scripts/benchmark.py`. The 3 misses
 are temperature rows where one cell names two symbols (`Tj,Tstg`); they are marked
@@ -139,9 +128,10 @@ streamlit run app.py                         # GUI
 - [x] GUI (Streamlit)
 - [x] Gate drivers (TI, Infineon)
 - [x] Held-out test with labels committed before the first run
-- [ ] Held-out v2: new unseen datasheets, ideally new manufacturers (onsemi, Vishay)
+- [x] Held-out v2: Vishay, Toshiba, onsemi
+- [ ] Held-out v3: sensors or another new device type
 - [ ] Sensors and other device types
-- [ ] Split comma-joined symbols ('Tj,Tstg') into two parameters
+- [x] Split comma-joined symbols ('Tj,Tstg') into two parameters
 - [ ] Label Nexperia's characteristics pages (5–6)
 - [ ] Measure the LLM fallback on the benchmark (needs an API key)
 - [ ] TI absolute maximum ratings table (page 1, no Symbol header: currently skipped)

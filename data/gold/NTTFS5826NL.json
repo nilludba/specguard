@@ -5,7 +5,7 @@
   1,
   3
  ],
- "note": "HELD-OUT v2: labeled from poppler pdftotext -layout before SpecGuard was ever run on this datasheet; labels committed before the first run. Rows with no printed symbol are not labeled. This PDF uses a Symbol-font encoding: pdftotext shows 'mW' for mΩ, 'mA' for µA, '\"' for ±, 'q' for θ, 'Y' for Ψ. Labels use the true units and symbols.",
+ "note": "Former held-out set v2 (2026-12-25): labeled from poppler pdftotext -layout before SpecGuard was ever run on this datasheet; labels committed before the first run. Rows with no printed symbol are not labeled. This PDF uses a Symbol-font encoding: pdftotext shows 'mW' for mΩ, 'mA' for µA, '\"' for ±, 'q' for θ, 'Y' for Ψ. Labels use the true units and symbols. First blind result: 30/51, 2 verified-but-wrong. Used for fixing since, so now development data.",
  "parameters": [
   {
    "symbol": "VDSS",
