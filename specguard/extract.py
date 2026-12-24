@@ -48,7 +48,8 @@ def _map_header(rows: list[list]) -> tuple[dict[str, int], int]:
             text = (cell or "").strip().lower()
             for key, words in HEADER_KEYWORDS.items():
                 # 'Values' (plural) is a group title above Min/Typ/Max, not a Value column
-                match = text.rstrip(".") == "value" if key == "value" else text.startswith(words)
+                match = (text.rstrip(".") in ("value", "rating", "limit") if key == "value"
+                         else text.startswith(words))
                 if key not in cols and match:
                     cols[key] = i
         has_minmax = bool(cols.keys() & set(VALUE_KEYS))
@@ -78,6 +79,26 @@ def _align_to_data(table, cols: dict[str, int], n_header: int) -> dict[str, int]
             if j is not None:
                 out[key] = j
                 break
+    return out
+
+
+def _header_centres(table, cols: dict[str, int], n_header: int) -> dict[str, float]:
+    out = {}
+    for key, col in cols.items():
+        hdr = next((r.cells[col] for r in table.rows[:n_header] if r.cells[col]), None)
+        if hdr:
+            out[key] = (hdr[0] + hdr[2]) / 2
+    return out
+
+
+def _cols_by_x(table, centres: dict[str, float]) -> dict[str, int]:
+    """Column index under each header x centre, read from the first row of `table`."""
+    cells = table.rows[0].cells
+    out = {}
+    for key, x in centres.items():
+        j = next((j for j, b in enumerate(cells) if b and b[0] <= x <= b[2]), None)
+        if j is not None and j not in out.values():
+            out[key] = j
     return out
 
 
@@ -226,6 +247,17 @@ def _merged_from_above(table, row_idx: int, col: int) -> bool:
     return bool(bbox) and bbox[1] < top - 1
 
 
+def _strip_footnote(raw: str | None) -> str | None:
+    """Footnote marks glued to a value: Infineon '151)' = 15 + footnote 1, Vishay '12.6 b, c'."""
+    if not raw:
+        return raw
+    return re.sub(r"\s*\d\)$|\s+[a-z](\s*,\s*[a-z])*$", "", raw) or None
+
+
+def unit_text(row, cols) -> str:
+    return (row[cols["unit"]] or "") if "unit" in cols else ""
+
+
 def _range_value(text: str) -> tuple[str | None, str | None]:
     """Single 'Value' column of absolute maximum ratings: '±20' -> (-20, 20),
     '-55 to 175' -> (-55, 175), '100' -> (None, 100): the value is a maximum."""
@@ -268,16 +300,23 @@ def extract(pdf_path: str, part: str) -> list[Parameter]:
     params: list[Parameter] = []
     with pdfplumber.open(pdf_path) as pdf:
         for page_no, page in enumerate(pdf.pages, start=1):
-            last = None  # (cols, column count) of the previous parameter table on this page
+            last = None  # (cols, column count, header x centres) of the last parameter table
             for table in page.find_tables():
                 rows = [[clean_text(c) for c in r] for r in table.extract()]
                 cols, n_header = _map_header(rows)
-                if not cols and last and rows and len(rows[0]) == last[1]:
-                    cols, n_header = last[0], 0  # table continued without its header row
+                if not cols and last and rows:
+                    # table continued without its header row. Same column count (IR): reuse the
+                    # header's columns. Different count (onsemi: one small table per row): match
+                    # columns to the header by x position.
+                    same = len(rows[0]) == last[1]
+                    cols, n_header = (dict(last[0]) if same else _cols_by_x(table, last[2])), 0
+                    if not ({"symbol", "unit"} <= cols.keys() or {"name", "unit"} <= cols.keys()):
+                        continue
                 if not cols:
                     continue  # not a parameter table (e.g. ordering info)
                 cols = _align_to_data(table, cols, n_header)
-                last = (cols, len(rows[0]))
+                if n_header:
+                    last = (cols, len(rows[0]), _header_centres(table, cols, n_header))
                 prev: dict = {}
                 for row_idx in range(n_header, len(rows)):
                     params += _row_to_params(page, table, rows, row_idx, cols, n_header,
@@ -316,6 +355,12 @@ def _row_to_params(page, table, rows, row_idx, cols, n_header, part, page_no, pr
         else:
             # 'R\nDS(on)': the newline is a subscript. ' (1)' is a footnote mark.
             symbol = re.sub(r"\s+", "", re.sub(r"\s+(\(\d+\))+", "", raw))
+            if "\n" in raw and "@" not in raw and raw.count("\n") < 3:
+                # rebuild from positions: 'ΔV /T' + subscripts 'DS', 'J' -> 'ΔVDS/TJ'
+                pos = " ".join(_cell_lines(page, table, row_idx, cols["symbol"]))
+                pos = re.sub(r"\s+", "", re.sub(r"\s+(\(\d+\))+", "", pos))
+                if pos:
+                    symbol = pos
             if "@" in raw:  # IR style: 'ID @ TC = 25°C' puts a condition in the symbol cell
                 sym, _, extra_cond = " ".join(_cell_lines(page, table, row_idx, cols["symbol"])).partition("@")
                 symbol = re.sub(r"\s+", "", sym)
@@ -351,6 +396,13 @@ def _row_to_params(page, table, rows, row_idx, cols, n_header, part, page_no, pr
             if not _merged_from_above(table, row_idx, 0):
                 row_issues.append("no symbol printed; symbol of the row above used")
     symbol = re.sub(r"\s+", "", symbol)
+    if m := re.fullmatch(r"([A-Z][A-Za-z]*),([A-Z][A-Za-z]*)", symbol):
+        # 'TJ, Tstg': two symbols share one row. A lowercase part ('ID,pulse') is a subscript.
+        symbol, extra_symbols = m.group(1), [m.group(2), *extra_symbols]
+    if "(cid:" in symbol + unit_text(row, cols):
+        # pdfplumber writes '(cid:N)' for a glyph the font does not map to Unicode
+        # (onsemi: θ, Ψ, µ, Ω). Its meaning cannot be known from the text.
+        row_issues.append("unreadable glyph (cid) in symbol or unit")
     name = re.sub(r"\(\d+\)|\s*\d\)", "", name).strip()  # footnotes '(1)' and '1)'
 
     if not symbol:
@@ -371,7 +423,7 @@ def _row_to_params(page, table, rows, row_idx, cols, n_header, part, page_no, pr
     if carried_values is not None:
         values = carried_values
     elif "value" in cols:
-        lo, hi = _range_value(" ".join(_split(cell("value"))))
+        lo, hi = _range_value(" ".join(_strip_footnote(v) or "" for v in _split(cell("value"))))
         values = {"min": [lo] if lo else [], "typ": [], "max": [hi] if hi else []}
     elif any(k in cols and cell(k) is None for k in VALUE_KEYS):
         # merged Min/Typ/Max cell: a lone '1' could be min, typ or max, so use its position
@@ -403,8 +455,7 @@ def _row_to_params(page, table, rows, row_idx, cols, n_header, part, page_no, pr
             else:
                 p.issues.append(f"{key}: {len(vals)} values for {n} conditions")
                 raw = None
-            if raw:  # Infineon footnote mark glued to a value: '151)' is 15 + footnote 1
-                raw = re.sub(r"\s*\d\)$", "", raw) or None
+            raw = _strip_footnote(raw)
             try:
                 num = parse_number(raw)
             except ValueError:

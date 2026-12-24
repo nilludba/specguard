@@ -34,3 +34,11 @@ def test_ir_style_text():
     assert clean_text("m\uf057\uf020") == "m\u03a9 "            # Symbol-font Ω
     assert clean_text("Pulsed Drain Current \uf081") == "Pulsed Drain Current "  # footnote glyph dropped
     assert parse_unit("mV/\u00b0C") == ("V/\u00b0C", 1e-3)
+
+
+def test_footnote_marks_on_values():
+    from specguard.extract import _strip_footnote
+    assert _strip_footnote("151)") == "15"        # Infineon
+    assert _strip_footnote("12.6 b, c") == "12.6"  # Vishay
+    assert _strip_footnote("60 a") == "60"
+    assert _strip_footnote("1.45") == "1.45"
