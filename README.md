@@ -38,11 +38,11 @@ flowchart LR
    robot motor driver: `V(BR)DSS ≥ 40 V` and `RDS(on) ≤ 3 mΩ`. Only guaranteed
    min/max values count, never typical ones.
 
-Works on five table layouts from four manufacturers: Infineon OptiMOS (name and
-conditions outside the table), older Infineon/IR (Symbol-font glyphs, conditions in
-the symbol cell, headerless continuation tables), ST (merged cells, footnote marks),
-TI (no Symbol column, no vertical lines, so Min/Typ/Max are told apart by x position)
-and Nexperia.
+Tested on 18 datasheets from 7 manufacturers (Infineon, ST, TI, Nexperia, Vishay,
+Toshiba, onsemi), MOSFETs and gate drivers. Each layout brought its own problems:
+names and conditions outside the table (Infineon), Symbol-font glyphs (older IR),
+merged and offset cells (ST), no Symbol column and no vertical lines (TI), symbols
+hidden inside the name (TI gate drivers), one table per row (onsemi).
 
 ## Example
 
@@ -96,9 +96,7 @@ The 8 misses: 7 onsemi values whose units or symbols use glyphs the PDF font doe
 map to text (`(cid:N)`, e.g. µ vs m: a guess could be off by 1000×), so they are marked
 `needs_review`, and one storage-temperature row that prints no symbol of its own.
 
-Run it yourself: `python scripts/fetch.py && python scripts/benchmark.py`. The 3 misses
-are temperature rows where one cell names two symbols (`Tj,Tstg`); they are marked
-`needs_review`, never stored as verified.
+Run it yourself: `python scripts/fetch.py && python scripts/benchmark.py`.
 
 ## Run it
 
