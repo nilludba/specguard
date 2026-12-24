@@ -5,7 +5,7 @@
   2,
   5
  ],
- "note": "HELD-OUT v3 (sensors): labeled from poppler pdftotext -layout before SpecGuard was ever run on this datasheet; labels committed before the first run. Rows with no printed symbol, and limits given as an expression (e.g. 0.7 * (V+)), are not labeled. Allegro Hall-effect current sensor. A single 'Rating'/'Value' is stored as max, as in the rest of the benchmark.",
+ "note": "Former held-out set v3, sensors (2026-12-25): labeled from poppler pdftotext -layout before SpecGuard was ever run on this datasheet; labels committed before the first run. Rows with no printed symbol, and limits given as an expression (e.g. 0.7 * (V+)), are not labeled. Allegro Hall-effect current sensor. A single 'Rating'/'Value' is stored as max, as in the rest of the benchmark. First blind result: 24/24, 0 verified-but-wrong. Used for fixing since, so now development data.",
  "parameters": [
   {
    "symbol": "VCC",

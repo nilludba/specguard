@@ -5,7 +5,7 @@
   6,
   7
  ],
- "note": "HELD-OUT v3 (sensors): labeled from poppler pdftotext -layout before SpecGuard was ever run on this datasheet; labels committed before the first run. Rows with no printed symbol, and limits given as an expression (e.g. 0.7 * (V+)), are not labeled. TI temperature sensor; most accuracy rows print no symbol and are not labeled. Correction after the blind run: the two-wire timing table on page 7 was missed in the first labeling (my pdftotext read was cut off); its rows with a symbol and numeric limits were added. Rows with an expression ('20 × (V+/5.5)') or a compound symbol ('tF, tR – SCL') stay unlabeled. Blind result as scored: 71/79, 11 verified-but-wrong; 3 of those 11 were correct values missing from the labels.",
+ "note": "Former held-out set v3, sensors (2026-12-25): labeled from poppler pdftotext -layout before SpecGuard was ever run on this datasheet; labels committed before the first run. Rows with no printed symbol, and limits given as an expression (e.g. 0.7 * (V+)), are not labeled. TI temperature sensor; most accuracy rows print no symbol and are not labeled. Correction after the blind run: the two-wire timing table on page 7 was missed in the first labeling (my pdftotext read was cut off); its rows with a symbol and numeric limits were added. Rows with an expression ('20 × (V+/5.5)') or a compound symbol ('tF, tR – SCL') stay unlabeled. Blind result as scored: 71/79, 11 verified-but-wrong; 3 of those 11 were correct values missing from the labels. First blind result: 12/13, 9 verified-but-wrong as scored (3 were correct values missing from the labels). Used for fixing since, so now development data.",
  "parameters": [
   {
    "symbol": "IIN",

@@ -9,3 +9,7 @@ Held-out v1 (2026-12-23, 3 datasheets, 114 values): crash on first run; after th
 
 Held-out v2 (2026-12-25, Vishay SiR622DP, Toshiba TPH1R306PL, onsemi NTTFS5826NL, 141 values):
 89/141 correct (63%), 4 wrong values marked verified. Now in `data/gold/`.
+
+Held-out v3 (2026-12-25, sensors: Infineon TLE4964-1M, Allegro ACS712, TI TMP117, 79 values at the time):
+71/79 correct (90%), 11 wrong values marked verified as scored; 3 of those were correct values missing from my
+labels, so 8 real. Now in `data/gold/`.

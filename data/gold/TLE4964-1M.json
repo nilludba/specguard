@@ -6,7 +6,7 @@
   11,
   12
  ],
- "note": "HELD-OUT v3 (sensors): labeled from poppler pdftotext -layout before SpecGuard was ever run on this datasheet; labels committed before the first run. Rows with no printed symbol, and limits given as an expression (e.g. 0.7 * (V+)), are not labeled. Infineon Hall switch.",
+ "note": "Former held-out set v3, sensors (2026-12-25): labeled from poppler pdftotext -layout before SpecGuard was ever run on this datasheet; labels committed before the first run. Rows with no printed symbol, and limits given as an expression (e.g. 0.7 * (V+)), are not labeled. Infineon Hall switch. First blind result: 35/42, 2 verified-but-wrong. Used for fixing since, so now development data.",
  "parameters": [
   {
    "symbol": "VDD",

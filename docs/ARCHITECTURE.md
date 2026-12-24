@@ -142,6 +142,14 @@ Found while running on Infineon BSC014N06NS, each now handled in code:
 Held-out v1 showed the gap: development 241/241, held-out 68/114 with 15
 verified-but-wrong. Held-out v2 (three new manufacturers): 89/141, 4 verified-but-wrong.
 
+Held-out v3 (sensors): 71/79, 11 verified-but-wrong as scored (8 real; 3 were label
+omissions of mine).
+
+**Rows that go to review on purpose** (better unsure than wrong): unreadable `(cid:N)`
+glyphs; limits written as expressions (`0.7 * (V+)`); two numbers in one value cell;
+tables with several Min/Max column groups; unit prefixes printed apart from their unit;
+continuation tables that cannot be matched to their header with certainty.
+
 **Unreadable glyphs.** Some PDFs use fonts with no Unicode map; pdfplumber writes
 `(cid:N)`. The same N means different characters in different PDFs, so SpecGuard does not
 guess: any `(cid:` in a symbol or unit makes the row `needs_review`.

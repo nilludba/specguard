@@ -119,3 +119,27 @@ footnote letters after values (`12.6 b, c`).
 text alone cannot prove it, and mA vs µA is a 1000× error. Those rows stay needs_review.
 
 **After fixes:** 18 datasheets, 488/496, 0 verified-but-wrong. v2 is now development data.
+
+## 2026-12-25 – Day 3, later: held-out v3, sensors
+
+Infineon TLE4964-1M (Hall switch), Allegro ACS712 (current sensor), TI TMP117
+(temperature sensor). Blind run: **71/79 correct (90%)**, but **11 wrong values marked
+verified**. Recall was much better than v1/v2; safety was worse.
+
+**My own mistake:** 3 of the 11 were correct values I had not labeled. My `pdftotext`
+read of TMP117 page 7 was cut off, so I missed the timing table. The labels were
+corrected and the mistake noted in the gold file. Real count: 8.
+
+**New failure modes (all dangerous):**
+- `0.7 * (V+)` read as "min 0.7 V": a limit relative to the supply stored as a number
+- `1 400` (min 1, max 400 kHz in one cell) parsed as 1400: `parse_number` removed spaces
+- the Hall switch prints the `µ` of `µA` inside the next row's cell, so 10 µA became 10 A
+  (off by a million) and was marked verified. Geometry cannot tie the `µ` to its row, so
+  any table with a detached unit prefix now goes to review
+- TMP117's timing table header is a separate small table; matching its columns to an
+  earlier header collapsed Max into Min
+
+**After fixes:** v3 80/90, development 568/586 (21 datasheets), both 0 verified-but-wrong.
+
+**Lesson:** three blind runs, three sets of new failure modes. The development score
+will always look good; the next blind run is what shows the real state.

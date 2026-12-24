@@ -38,8 +38,8 @@ flowchart LR
    robot motor driver: `V(BR)DSS ≥ 40 V` and `RDS(on) ≤ 3 mΩ`. Only guaranteed
    min/max values count, never typical ones.
 
-Tested on 18 datasheets from 7 manufacturers (Infineon, ST, TI, Nexperia, Vishay,
-Toshiba, onsemi), MOSFETs and gate drivers. Each layout brought its own problems:
+Tested on 21 datasheets from 8 manufacturers (Infineon, ST, TI, Nexperia, Vishay,
+Toshiba, onsemi, Allegro): MOSFETs, gate drivers and sensors. Each layout brought its own problems:
 names and conditions outside the table (Infineon), Symbol-font glyphs (older IR),
 merged and offset cells (ST), no Symbol column and no vertical lines (TI), symbols
 hidden inside the name (TI gate drivers), one table per row (onsemi).
@@ -82,19 +82,25 @@ committed *before* the first run (see the git history), run once, recorded as-is
 |---|---|---|---|---|
 | v1 (2026-12-23) | Infineon IPT015N10N5, ST STL8N10F7, TI UCC27211 | 114 | 68 (60%) | 15 |
 | v2 (2026-12-25) | Vishay SiR622DP, Toshiba TPH1R306PL, onsemi NTTFS5826NL | 141 | 89 (63%) | 4 |
+| v3 (2026-12-25) | sensors: Infineon TLE4964-1M, Allegro ACS712, TI TMP117 | 79 | 71 (90%) | 11 (8 real*) |
 
-Recall on unseen layouts is still about 60%: every new manufacturer brings new table
-quirks. But wrong values marked as trustworthy fell from 15 to 4, so the safety design
-generalises better than the extraction. After each blind run the causes were fixed and
+\* 3 of the 11 were correct values missing from my labels (a table I had missed); the
+labels were corrected afterwards and the note is in `data/gold/TMP117.json`.
+
+Recall on unseen layouts went from about 60% to 90%, but wrong-and-trusted values did
+not go to zero: each new device type still found a new way to fool the extractor
+(limits written as expressions like `0.7 * (V+)`, a `µ` printed apart from its `A`,
+`1 400` read as 1400). The lesson so far: every blind run finds new failure modes, so
+the held-out test is the number to trust, not the development score. After each blind run the causes were fixed and
 those sheets moved into the development set, so the next honest number needs a new
 held-out set (`data/gold_heldout/`).
 
 **Development set** (the extractor was tuned on these, so this is optimistic):
-18 datasheets, 7 manufacturers (Infineon, ST, TI, Nexperia, Vishay, Toshiba, onsemi),
-MOSFETs and gate drivers: **488 of 496 values correct, 0 verified but wrong.**
-The 8 misses: 7 onsemi values whose units or symbols use glyphs the PDF font does not
-map to text (`(cid:N)`, e.g. µ vs m: a guess could be off by 1000×), so they are marked
-`needs_review`, and one storage-temperature row that prints no symbol of its own.
+21 datasheets, 8 manufacturers (Infineon, ST, TI, Nexperia, Vishay, Toshiba, onsemi,
+Allegro), MOSFETs, gate drivers and sensors: **568 of 586 values correct, 0 verified
+but wrong.** Every miss is a value marked `needs_review` instead of guessed, e.g. onsemi
+glyphs the PDF font does not map to text (`(cid:N)`: µ vs m would be a 1000× error) and
+the Hall switch table whose `µ` prefixes are printed apart from their units.
 
 Run it yourself: `python scripts/fetch.py && python scripts/benchmark.py`.
 
@@ -127,7 +133,8 @@ streamlit run app.py                         # GUI
 - [x] Gate drivers (TI, Infineon)
 - [x] Held-out test with labels committed before the first run
 - [x] Held-out v2: Vishay, Toshiba, onsemi
-- [ ] Held-out v3: sensors or another new device type
+- [x] Held-out v3: sensors (Hall switch, current sensor, temperature sensor)
+- [ ] Held-out v4: new unseen datasheets, ideally microcontroller or ADC tables
 - [ ] Sensors and other device types
 - [x] Split comma-joined symbols ('Tj,Tstg') into two parameters
 - [ ] Label Nexperia's characteristics pages (5–6)
