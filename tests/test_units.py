@@ -42,3 +42,9 @@ def test_footnote_marks_on_values():
     assert _strip_footnote("12.6 b, c") == "12.6"  # Vishay
     assert _strip_footnote("60 a") == "60"
     assert _strip_footnote("1.45") == "1.45"
+
+
+def test_two_numbers_are_not_one():
+    with pytest.raises(ValueError):
+        parse_number("1 400")                    # TI: min 1 and max 400 kHz in one cell, not 1400
+    assert parse_number("- 20") == -20

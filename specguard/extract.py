@@ -18,7 +18,7 @@ from dataclasses import replace
 import pdfplumber
 
 from .models import Parameter
-from .units import clean_text, parse_number, parse_unit
+from .units import PREFIXES, clean_text, parse_number, parse_unit
 from .verify import verify
 
 HEADER_KEYWORDS = {
@@ -161,8 +161,7 @@ def _split_symbol_name(chars: list[dict]) -> tuple[str, str]:
     chars = _drop_footnote_marks(chars, big)
     small = [c for c in chars if c["size"] < 0.9 * big]
     if not small:  # no subscript at all: fall back to 'first word is the symbol'
-        first, _, rest = " ".join(text_with_subscripts(chars)).partition(" ")
-        return first, rest
+        return _first_word_symbol(chars)
     s0 = min(small, key=lambda c: (c["top"], c["x0"]))
     sub = [s0]
     for c in sorted((c for c in small if abs(c["top"] - s0["top"]) < 2 and c["x0"] > s0["x0"]),
@@ -178,17 +177,28 @@ def _split_symbol_name(chars: list[dict]) -> tuple[str, str]:
         base.insert(0, c)
         edge = c["x0"]
     if not base:
-        first, _, rest = " ".join(text_with_subscripts(chars)).partition(" ")
-        return first, rest
+        return _first_word_symbol(chars)
     used = {id(c) for c in base + sub}
     symbol = "".join(c["text"] for c in base + sub)
     rest = [c for c in chars if id(c) not in used]
     name = " ".join(text_with_subscripts(rest))
+    if re.fullmatch(r"[A-Z0-9_]{1,2}", name):  # symbol wrapped onto a 2nd line: 'IQ_ACTIV' + 'E'
+        symbol, name = symbol + name, ""
     if re.match(r"^[-\u2013]\s", name):  # 'VDD – VOH': the symbol is an expression
         dash = min((c for c in rest if c["text"] in "-\u2013"), key=lambda c: (c["top"], c["x0"]))
         symbol2, name = _split_symbol_name([c for c in rest if c is not dash])
         symbol, name = f"{symbol}-{symbol2}", re.sub(r"^[-\u2013]\s*", "", name)
     return symbol, name
+
+
+def _first_word_symbol(chars: list[dict]) -> tuple[str, str]:
+    """'gfs Transconductance' -> ('gfs', 'Transconductance'). But 'Programming time' has no
+    symbol: a capitalised word ('Programming') or a long lowercase word is a name, not a symbol."""
+    text = " ".join(text_with_subscripts(chars))
+    first, _, rest = text.partition(" ")
+    if re.fullmatch(r"[A-Z][a-z]{3,}.*|[a-z]{5,}", first):
+        return "", text
+    return first, rest
 
 
 def _drop_footnote_marks(chars: list[dict], big: float) -> list[dict]:
@@ -304,33 +314,46 @@ def extract(pdf_path: str, part: str) -> list[Parameter]:
             for table in page.find_tables():
                 rows = [[clean_text(c) for c in r] for r in table.extract()]
                 cols, n_header = _map_header(rows)
+                cont_issues: list[str] = []
                 if not cols and last and rows:
                     # table continued without its header row. Same column count (IR): reuse the
                     # header's columns. Different count (onsemi: one small table per row): match
                     # columns to the header by x position.
                     same = len(rows[0]) == last[1]
                     cols, n_header = (dict(last[0]) if same else _cols_by_x(table, last[2])), 0
+                    if any(k in last[0] and k not in cols for k in VALUE_KEYS):
+                        # Min/Typ/Max collapsed into fewer columns: the match is not trustworthy
+                        cont_issues = ["columns matched to an earlier header by position; unsure"]
                     if not ({"symbol", "unit"} <= cols.keys() or {"name", "unit"} <= cols.keys()):
                         continue
                 if not cols:
                     continue  # not a parameter table (e.g. ordering info)
                 cols = _align_to_data(table, cols, n_header)
+                groups = sum(1 for r in rows[:n_header] for c in r if (c or "").strip().lower().startswith("min"))
+                table_issues = ["table has several Min/Max column groups"] if groups > 1 else []
+                table_issues += cont_issues
+                if "unit" in cols and any(
+                        line.strip() in PREFIXES for r in rows[n_header:] for line in (r[cols["unit"]] or "").split("\n")[:-1]):
+                    # Hall switch: the 'µ' of 'µA' is drawn inside the next row's cell, so no unit in
+                    # this table can be tied to its row with certainty
+                    table_issues.append("unit prefix printed apart from its unit in this table")
                 if n_header:
                     last = (cols, len(rows[0]), _header_centres(table, cols, n_header))
                 prev: dict = {}
                 for row_idx in range(n_header, len(rows)):
                     params += _row_to_params(page, table, rows, row_idx, cols, n_header,
-                                             part, page_no, prev)
+                                             part, page_no, prev, table_issues)
     return [verify(p) for p in params]
 
 
-def _row_to_params(page, table, rows, row_idx, cols, n_header, part, page_no, prev) -> list[Parameter]:
+def _row_to_params(page, table, rows, row_idx, cols, n_header, part, page_no, prev,
+                   table_issues=()) -> list[Parameter]:
     """prev holds symbol/name/unit/conditions of the row above. A merged cell (pdfplumber
     returns None) means 'same as above', so those fields are carried down."""
     row = rows[row_idx]
     cell = lambda key: row[cols[key]] if key in cols else None
     value_keys = [k for k in (*VALUE_KEYS, "value") if k in cols]
-    row_issues: list[str] = []
+    row_issues: list[str] = list(table_issues)
     extra_cond = ""
     extra_symbols: list[str] = []
     carried_values = None
@@ -417,7 +440,10 @@ def _row_to_params(page, table, rows, row_idx, cols, n_header, part, page_no, pr
     if extra_cond.strip():
         cond_lines = [extra_cond.strip(), *cond_lines] if len(cond_lines) <= 1 else cond_lines
         cond_lines = [", ".join(cond_lines)] if len(cond_lines) > 1 else cond_lines
-    unit = (prev.get("unit", "") if cell("unit") is None else cell("unit")).strip()
+    if cell("unit") is None:
+        unit = prev.get("unit", "")
+    else:  # from character centres: crop-based text let 'µ' of 'µA' slip into the next row
+        unit = "".join(_cell_lines(page, table, row_idx, cols["unit"])).replace(" ", "") or cell("unit").strip()
     prev.update(symbol=symbol, name=name, unit=unit, conditions=cond_lines)
 
     if carried_values is not None:
@@ -437,6 +463,9 @@ def _row_to_params(page, table, rows, row_idx, cols, n_header, part, page_no, pr
             lo, hi = _range_value(values[key][0])
             values["min"], values["max"] = [lo] if lo else [], [hi] if hi else []
             break
+    raw_values = " ".join(cell(k) or "" for k in value_keys)
+    if re.search(r"[*\u00d7]|V\s*\+|VCC|VDD", raw_values):
+        row_issues.append("limit is an expression (e.g. 0.7 * V+), not a number")
     prev["values"] = values
     n = max(1, *(len(v) for v in values.values()))
     parsed_unit = parse_unit(unit)

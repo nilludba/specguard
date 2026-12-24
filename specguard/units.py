@@ -4,6 +4,7 @@ Datasheets print values like "‑20", "1.45" and units like "mΩ", "μA".
 We convert every value to its SI base unit (Ω, A, ...) so that values from
 different datasheets can be compared directly.
 """
+import re
 
 # Datasheets use several different dash characters. U+2011 (non-breaking hyphen)
 # is used by Infineon both as "no value" and as a minus sign.
@@ -42,9 +43,13 @@ def parse_number(text: str | None) -> float | None:
     """'1.45' -> 1.45, '‑20' -> -20.0, '‑', '–––' or '' -> None. Raises ValueError on junk."""
     if text is None:
         return None
-    text = normalize_dashes(text).replace(" ", "")
-    if set(text) <= {"-"}:  # '', '-' and IR-style '–––' all mean 'no value'
+    text = normalize_dashes(text).strip()
+    if set(text.replace(" ", "")) <= {"-"}:  # '', '-' and IR-style '–––' all mean 'no value'
         return None
+    # a space is allowed only after a sign ('- 20'); '1 400' is two numbers (min 1, max 400), not 1400
+    text = re.sub(r"^([-+])\s+", r"\1", text)
+    if " " in text:
+        raise ValueError(f"two numbers in one value: {text!r}")
     return float(text)
 
 
