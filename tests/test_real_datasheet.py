@@ -19,4 +19,5 @@ def test_benchmark(part):
     predicted = [p for p in extract(str(pdf), part) if p.page in gold["pages"]]
     score = evaluate(predicted, gold["parameters"])
     assert score["verified_but_wrong"] == 0
-    assert score["recall"] >= 0.9
+    # 0.85, not higher: onsemi NTTFS5826NL keeps 7 values with unreadable glyphs at needs_review on purpose
+    assert score["recall"] >= 0.85
