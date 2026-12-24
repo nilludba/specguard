@@ -12,3 +12,6 @@ UCC27517 https://www.ti.com/lit/ds/symlink/ucc27517.pdf
 IPT015N10N5 https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipt015n10n5-datasheet-en.pdf
 STL8N10F7 https://www.st.com/resource/en/datasheet/stl8n10f7.pdf
 UCC27211 https://www.ti.com/lit/ds/symlink/ucc27211.pdf
+SiR622DP https://www.vishay.com/docs/75758/sir622dp.pdf
+TPH1R306PL https://toshiba.semicon-storage.com/info/TPH1R306PL_datasheet_en_20191018.pdf?did=30818&prodName=TPH1R306PL
+NTTFS5826NL https://www.mouser.com/datasheet/2/308/NTTFS5826NL_D-1814146.pdf

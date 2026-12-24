@@ -1,0 +1,389 @@
+{
+ "part": "SiR622DP",
+ "source": "https://www.vishay.com/docs/75758/sir622dp.pdf",
+ "pages": [
+  1,
+  2
+ ],
+ "note": "HELD-OUT v2: labeled from poppler pdftotext -layout before SpecGuard was ever run on this datasheet; labels committed before the first run. Rows with no printed symbol are not labeled.",
+ "parameters": [
+  {
+   "symbol": "VDS",
+   "unit": "V",
+   "min": null,
+   "typ": null,
+   "max": 150
+  },
+  {
+   "symbol": "VGS",
+   "unit": "V",
+   "min": -20,
+   "typ": null,
+   "max": 20
+  },
+  {
+   "symbol": "ID",
+   "unit": "A",
+   "min": null,
+   "typ": null,
+   "max": 51.6
+  },
+  {
+   "symbol": "ID",
+   "unit": "A",
+   "min": null,
+   "typ": null,
+   "max": 41.3
+  },
+  {
+   "symbol": "ID",
+   "unit": "A",
+   "min": null,
+   "typ": null,
+   "max": 12.6
+  },
+  {
+   "symbol": "ID",
+   "unit": "A",
+   "min": null,
+   "typ": null,
+   "max": 10.1
+  },
+  {
+   "symbol": "IDM",
+   "unit": "A",
+   "min": null,
+   "typ": null,
+   "max": 100
+  },
+  {
+   "symbol": "IS",
+   "unit": "A",
+   "min": null,
+   "typ": null,
+   "max": 60
+  },
+  {
+   "symbol": "IS",
+   "unit": "A",
+   "min": null,
+   "typ": null,
+   "max": 5.6
+  },
+  {
+   "symbol": "IAS",
+   "unit": "A",
+   "min": null,
+   "typ": null,
+   "max": 40
+  },
+  {
+   "symbol": "EAS",
+   "unit": "mJ",
+   "min": null,
+   "typ": null,
+   "max": 80
+  },
+  {
+   "symbol": "PD",
+   "unit": "W",
+   "min": null,
+   "typ": null,
+   "max": 104
+  },
+  {
+   "symbol": "PD",
+   "unit": "W",
+   "min": null,
+   "typ": null,
+   "max": 66.6
+  },
+  {
+   "symbol": "PD",
+   "unit": "W",
+   "min": null,
+   "typ": null,
+   "max": 6.25
+  },
+  {
+   "symbol": "PD",
+   "unit": "W",
+   "min": null,
+   "typ": null,
+   "max": 4
+  },
+  {
+   "symbol": "TJ",
+   "unit": "°C",
+   "min": -55,
+   "typ": null,
+   "max": 150
+  },
+  {
+   "symbol": "Tstg",
+   "unit": "°C",
+   "min": -55,
+   "typ": null,
+   "max": 150
+  },
+  {
+   "symbol": "RthJA",
+   "unit": "°C/W",
+   "min": null,
+   "typ": 15,
+   "max": 20
+  },
+  {
+   "symbol": "RthJC",
+   "unit": "°C/W",
+   "min": null,
+   "typ": 0.9,
+   "max": 1.2
+  },
+  {
+   "symbol": "VDS",
+   "unit": "V",
+   "min": 150,
+   "typ": null,
+   "max": null
+  },
+  {
+   "symbol": "ΔVDS/TJ",
+   "unit": "mV/°C",
+   "min": null,
+   "typ": 120,
+   "max": null
+  },
+  {
+   "symbol": "ΔVGS(th)/TJ",
+   "unit": "mV/°C",
+   "min": null,
+   "typ": -9.7,
+   "max": null
+  },
+  {
+   "symbol": "VGS(th)",
+   "unit": "V",
+   "min": 2.5,
+   "typ": null,
+   "max": 4.5
+  },
+  {
+   "symbol": "IGSS",
+   "unit": "nA",
+   "min": -100,
+   "typ": null,
+   "max": 100
+  },
+  {
+   "symbol": "IDSS",
+   "unit": "µA",
+   "min": null,
+   "typ": null,
+   "max": 1
+  },
+  {
+   "symbol": "IDSS",
+   "unit": "µA",
+   "min": null,
+   "typ": null,
+   "max": 10
+  },
+  {
+   "symbol": "ID(on)",
+   "unit": "A",
+   "min": 50,
+   "typ": null,
+   "max": null
+  },
+  {
+   "symbol": "RDS(on)",
+   "unit": "Ω",
+   "min": null,
+   "typ": 0.0147,
+   "max": 0.0177
+  },
+  {
+   "symbol": "RDS(on)",
+   "unit": "Ω",
+   "min": null,
+   "typ": 0.017,
+   "max": 0.0204
+  },
+  {
+   "symbol": "gfs",
+   "unit": "S",
+   "min": null,
+   "typ": 33,
+   "max": null
+  },
+  {
+   "symbol": "Ciss",
+   "unit": "pF",
+   "min": null,
+   "typ": 1516,
+   "max": null
+  },
+  {
+   "symbol": "Coss",
+   "unit": "pF",
+   "min": null,
+   "typ": 236,
+   "max": null
+  },
+  {
+   "symbol": "Crss",
+   "unit": "pF",
+   "min": null,
+   "typ": 10.5,
+   "max": null
+  },
+  {
+   "symbol": "Qg",
+   "unit": "nC",
+   "min": null,
+   "typ": 27,
+   "max": 41
+  },
+  {
+   "symbol": "Qg",
+   "unit": "nC",
+   "min": null,
+   "typ": 20.7,
+   "max": 31
+  },
+  {
+   "symbol": "Qgs",
+   "unit": "nC",
+   "min": null,
+   "typ": 9.2,
+   "max": null
+  },
+  {
+   "symbol": "Qgd",
+   "unit": "nC",
+   "min": null,
+   "typ": 8.2,
+   "max": null
+  },
+  {
+   "symbol": "Qoss",
+   "unit": "nC",
+   "min": null,
+   "typ": 60,
+   "max": 90
+  },
+  {
+   "symbol": "Rg",
+   "unit": "Ω",
+   "min": 0.8,
+   "typ": 1.8,
+   "max": 3.5
+  },
+  {
+   "symbol": "td(on)",
+   "unit": "ns",
+   "min": null,
+   "typ": 13,
+   "max": 25
+  },
+  {
+   "symbol": "tr",
+   "unit": "ns",
+   "min": null,
+   "typ": 6,
+   "max": 12
+  },
+  {
+   "symbol": "td(off)",
+   "unit": "ns",
+   "min": null,
+   "typ": 18,
+   "max": 36
+  },
+  {
+   "symbol": "tf",
+   "unit": "ns",
+   "min": null,
+   "typ": 6,
+   "max": 12
+  },
+  {
+   "symbol": "td(on)",
+   "unit": "ns",
+   "min": null,
+   "typ": 16,
+   "max": 32
+  },
+  {
+   "symbol": "tr",
+   "unit": "ns",
+   "min": null,
+   "typ": 7,
+   "max": 14
+  },
+  {
+   "symbol": "td(off)",
+   "unit": "ns",
+   "min": null,
+   "typ": 16,
+   "max": 32
+  },
+  {
+   "symbol": "tf",
+   "unit": "ns",
+   "min": null,
+   "typ": 6,
+   "max": 12
+  },
+  {
+   "symbol": "IS",
+   "unit": "A",
+   "min": null,
+   "typ": null,
+   "max": 60
+  },
+  {
+   "symbol": "ISM",
+   "unit": "A",
+   "min": null,
+   "typ": null,
+   "max": 100
+  },
+  {
+   "symbol": "VSD",
+   "unit": "V",
+   "min": null,
+   "typ": 0.77,
+   "max": 1.1
+  },
+  {
+   "symbol": "trr",
+   "unit": "ns",
+   "min": null,
+   "typ": 114,
+   "max": 225
+  },
+  {
+   "symbol": "Qrr",
+   "unit": "nC",
+   "min": null,
+   "typ": 350,
+   "max": 680
+  },
+  {
+   "symbol": "ta",
+   "unit": "ns",
+   "min": null,
+   "typ": 55,
+   "max": null
+  },
+  {
+   "symbol": "tb",
+   "unit": "ns",
+   "min": null,
+   "typ": 59,
+   "max": null
+  }
+ ]
+}

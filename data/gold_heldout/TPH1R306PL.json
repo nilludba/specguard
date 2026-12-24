@@ -1,0 +1,263 @@
+{
+ "part": "TPH1R306PL",
+ "source": "https://toshiba.semicon-storage.com/info/TPH1R306PL_datasheet_en_20191018.pdf?did=30818&prodName=TPH1R306PL",
+ "pages": [
+  2,
+  3
+ ],
+ "note": "HELD-OUT v2: labeled from poppler pdftotext -layout before SpecGuard was ever run on this datasheet; labels committed before the first run. Rows with no printed symbol are not labeled. The degree sign is a missing glyph in this PDF; temperatures are °C.",
+ "parameters": [
+  {
+   "symbol": "VDSS",
+   "unit": "V",
+   "min": null,
+   "typ": null,
+   "max": 60
+  },
+  {
+   "symbol": "VGSS",
+   "unit": "V",
+   "min": -20,
+   "typ": null,
+   "max": 20
+  },
+  {
+   "symbol": "ID",
+   "unit": "A",
+   "min": null,
+   "typ": null,
+   "max": 100
+  },
+  {
+   "symbol": "ID",
+   "unit": "A",
+   "min": null,
+   "typ": null,
+   "max": 260
+  },
+  {
+   "symbol": "IDP",
+   "unit": "A",
+   "min": null,
+   "typ": null,
+   "max": 500
+  },
+  {
+   "symbol": "PD",
+   "unit": "W",
+   "min": null,
+   "typ": null,
+   "max": 170
+  },
+  {
+   "symbol": "PD",
+   "unit": "W",
+   "min": null,
+   "typ": null,
+   "max": 3.0
+  },
+  {
+   "symbol": "PD",
+   "unit": "W",
+   "min": null,
+   "typ": null,
+   "max": 0.96
+  },
+  {
+   "symbol": "EAS",
+   "unit": "mJ",
+   "min": null,
+   "typ": null,
+   "max": 455
+  },
+  {
+   "symbol": "IAS",
+   "unit": "A",
+   "min": null,
+   "typ": null,
+   "max": 50
+  },
+  {
+   "symbol": "Tch",
+   "unit": "°C",
+   "min": null,
+   "typ": null,
+   "max": 175
+  },
+  {
+   "symbol": "Tstg",
+   "unit": "°C",
+   "min": -55,
+   "typ": null,
+   "max": 175
+  },
+  {
+   "symbol": "Rth(ch-c)",
+   "unit": "°C/W",
+   "min": null,
+   "typ": null,
+   "max": 0.88
+  },
+  {
+   "symbol": "Rth(ch-a)",
+   "unit": "°C/W",
+   "min": null,
+   "typ": null,
+   "max": 50
+  },
+  {
+   "symbol": "Rth(ch-a)",
+   "unit": "°C/W",
+   "min": null,
+   "typ": null,
+   "max": 156
+  },
+  {
+   "symbol": "IGSS",
+   "unit": "µA",
+   "min": -0.1,
+   "typ": null,
+   "max": 0.1
+  },
+  {
+   "symbol": "IDSS",
+   "unit": "µA",
+   "min": null,
+   "typ": null,
+   "max": 10
+  },
+  {
+   "symbol": "V(BR)DSS",
+   "unit": "V",
+   "min": 60,
+   "typ": null,
+   "max": null
+  },
+  {
+   "symbol": "V(BR)DSX",
+   "unit": "V",
+   "min": 45,
+   "typ": null,
+   "max": null
+  },
+  {
+   "symbol": "Vth",
+   "unit": "V",
+   "min": 1.5,
+   "typ": null,
+   "max": 2.5
+  },
+  {
+   "symbol": "RDS(ON)",
+   "unit": "mΩ",
+   "min": null,
+   "typ": 1.5,
+   "max": 2.3
+  },
+  {
+   "symbol": "RDS(ON)",
+   "unit": "mΩ",
+   "min": null,
+   "typ": 1.0,
+   "max": 1.34
+  },
+  {
+   "symbol": "Ciss",
+   "unit": "pF",
+   "min": null,
+   "typ": 6250,
+   "max": 8100
+  },
+  {
+   "symbol": "Crss",
+   "unit": "pF",
+   "min": null,
+   "typ": 80,
+   "max": null
+  },
+  {
+   "symbol": "Coss",
+   "unit": "pF",
+   "min": null,
+   "typ": 1160,
+   "max": null
+  },
+  {
+   "symbol": "rg",
+   "unit": "Ω",
+   "min": null,
+   "typ": 0.5,
+   "max": 1.0
+  },
+  {
+   "symbol": "tr",
+   "unit": "ns",
+   "min": null,
+   "typ": 8.3,
+   "max": null
+  },
+  {
+   "symbol": "ton",
+   "unit": "ns",
+   "min": null,
+   "typ": 20,
+   "max": null
+  },
+  {
+   "symbol": "tf",
+   "unit": "ns",
+   "min": null,
+   "typ": 14.7,
+   "max": null
+  },
+  {
+   "symbol": "toff",
+   "unit": "ns",
+   "min": null,
+   "typ": 70,
+   "max": null
+  },
+  {
+   "symbol": "Qg",
+   "unit": "nC",
+   "min": null,
+   "typ": 91,
+   "max": null
+  },
+  {
+   "symbol": "Qg",
+   "unit": "nC",
+   "min": null,
+   "typ": 44,
+   "max": null
+  },
+  {
+   "symbol": "Qgs1",
+   "unit": "nC",
+   "min": null,
+   "typ": 17.3,
+   "max": null
+  },
+  {
+   "symbol": "Qgd",
+   "unit": "nC",
+   "min": null,
+   "typ": 14.4,
+   "max": null
+  },
+  {
+   "symbol": "QSW",
+   "unit": "nC",
+   "min": null,
+   "typ": 22,
+   "max": null
+  },
+  {
+   "symbol": "Qoss",
+   "unit": "nC",
+   "min": null,
+   "typ": 77.5,
+   "max": null
+  }
+ ]
+}
