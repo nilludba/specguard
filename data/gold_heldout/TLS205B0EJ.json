@@ -1,0 +1,166 @@
+{
+ "part": "TLS205B0EJ",
+ "source": "https://www.infineon.com/assets/row/public/documents/10/49/infineon-tls205b0ej-datasheet-en.pdf",
+ "pages": [
+  6,
+  7,
+  8
+ ],
+ "note": "HELD-OUT v4: labeled from poppler pdftotext -layout before SpecGuard was ever run on this datasheet; labels committed before the first run. Rows with no printed symbol, compound symbols, and limits given as an expression (e.g. 0.7 VDD) or as text ('<1') are not labeled. '±x' in a Min/Max column is min -x, max x; in Typ it is x. Infineon LDO voltage regulator.",
+ "parameters": [
+  {
+   "symbol": "VI",
+   "unit": "V",
+   "min": -20,
+   "typ": null,
+   "max": 20
+  },
+  {
+   "symbol": "VQ",
+   "unit": "V",
+   "min": -20,
+   "typ": null,
+   "max": 20
+  },
+  {
+   "symbol": "VI-VQ",
+   "unit": "V",
+   "min": -20,
+   "typ": null,
+   "max": 20
+  },
+  {
+   "symbol": "VSENSE",
+   "unit": "V",
+   "min": -20,
+   "typ": null,
+   "max": 20
+  },
+  {
+   "symbol": "VADJ",
+   "unit": "V",
+   "min": -7,
+   "typ": null,
+   "max": 7
+  },
+  {
+   "symbol": "VBYP",
+   "unit": "V",
+   "min": -0.6,
+   "typ": null,
+   "max": 0.6
+  },
+  {
+   "symbol": "VEN",
+   "unit": "V",
+   "min": -20,
+   "typ": null,
+   "max": 20
+  },
+  {
+   "symbol": "Tj",
+   "unit": "°C",
+   "min": -40,
+   "typ": null,
+   "max": 150
+  },
+  {
+   "symbol": "Tstg",
+   "unit": "°C",
+   "min": -55,
+   "typ": null,
+   "max": 150
+  },
+  {
+   "symbol": "VESD,HBM",
+   "unit": "kV",
+   "min": -2,
+   "typ": null,
+   "max": 2
+  },
+  {
+   "symbol": "VESD,CDM",
+   "unit": "kV",
+   "min": -1,
+   "typ": null,
+   "max": 1
+  },
+  {
+   "symbol": "VI",
+   "unit": "V",
+   "min": 3.8,
+   "typ": null,
+   "max": 20
+  },
+  {
+   "symbol": "VI",
+   "unit": "V",
+   "min": 2.3,
+   "typ": null,
+   "max": 20
+  },
+  {
+   "symbol": "CQ",
+   "unit": "µF",
+   "min": 3.3,
+   "typ": null,
+   "max": null
+  },
+  {
+   "symbol": "CQ",
+   "unit": "µF",
+   "min": 6.8,
+   "typ": null,
+   "max": null
+  },
+  {
+   "symbol": "ESR",
+   "unit": "Ω",
+   "min": null,
+   "typ": null,
+   "max": 3
+  },
+  {
+   "symbol": "Tj",
+   "unit": "°C",
+   "min": -40,
+   "typ": null,
+   "max": 125
+  },
+  {
+   "symbol": "RthJC",
+   "unit": "K/W",
+   "min": null,
+   "typ": 7,
+   "max": null
+  },
+  {
+   "symbol": "RthJA",
+   "unit": "K/W",
+   "min": null,
+   "typ": 39,
+   "max": null
+  },
+  {
+   "symbol": "RthJA",
+   "unit": "K/W",
+   "min": null,
+   "typ": 155,
+   "max": null
+  },
+  {
+   "symbol": "RthJA",
+   "unit": "K/W",
+   "min": null,
+   "typ": 66,
+   "max": null
+  },
+  {
+   "symbol": "RthJA",
+   "unit": "K/W",
+   "min": null,
+   "typ": 52,
+   "max": null
+  }
+ ]
+}

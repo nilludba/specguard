@@ -18,3 +18,6 @@ NTTFS5826NL https://www.mouser.com/datasheet/2/308/NTTFS5826NL_D-1814146.pdf
 TLE4964-1M https://www.infineon.com/assets/row/public/documents/30/49/infineon-tle4964-1m-datasheet-en.pdf
 ACS712 https://www.allegromicro.com/-/media/files/datasheets/acs712-datasheet.pdf
 TMP117 https://www.ti.com/lit/ds/symlink/tmp117.pdf
+MCP3008 https://ww1.microchip.com/downloads/aemDocuments/documents/MSLD/ProductDocuments/DataSheets/MCP3004-MCP3008-Data-Sheet-DS20001295.pdf
+AD8605 https://www.analog.com/media/en/technical-documentation/data-sheets/ad8605_8606_8608.pdf
+TLS205B0EJ https://www.infineon.com/assets/row/public/documents/10/49/infineon-tls205b0ej-datasheet-en.pdf

@@ -1,0 +1,242 @@
+{
+ "part": "MCP3008",
+ "source": "https://ww1.microchip.com/downloads/aemDocuments/documents/MSLD/ProductDocuments/DataSheets/MCP3004-MCP3008-Data-Sheet-DS20001295.pdf",
+ "pages": [
+  3,
+  4
+ ],
+ "note": "HELD-OUT v4: labeled from poppler pdftotext -layout before SpecGuard was ever run on this datasheet; labels committed before the first run. Rows with no printed symbol, compound symbols, and limits given as an expression (e.g. 0.7 VDD) or as text ('<1') are not labeled. '±x' in a Min/Max column is min -x, max x; in Typ it is x. Microchip ADC; the absolute maximum ratings are a dotted list, not a table, and are not labeled.",
+ "parameters": [
+  {
+   "symbol": "tCONV",
+   "unit": "clock cycles",
+   "min": null,
+   "typ": null,
+   "max": 10
+  },
+  {
+   "symbol": "tSAMPLE",
+   "unit": "clock cycles",
+   "min": null,
+   "typ": 1.5,
+   "max": null
+  },
+  {
+   "symbol": "fSAMPLE",
+   "unit": "ksps",
+   "min": null,
+   "typ": null,
+   "max": 200
+  },
+  {
+   "symbol": "fSAMPLE",
+   "unit": "ksps",
+   "min": null,
+   "typ": null,
+   "max": 130
+  },
+  {
+   "symbol": "fSAMPLE",
+   "unit": "ksps",
+   "min": null,
+   "typ": null,
+   "max": 75
+  },
+  {
+   "symbol": "INL",
+   "unit": "LSB",
+   "min": -1,
+   "typ": 0.5,
+   "max": 1
+  },
+  {
+   "symbol": "DNL",
+   "unit": "LSB",
+   "min": -1,
+   "typ": 0.25,
+   "max": 1
+  },
+  {
+   "symbol": "OSER",
+   "unit": "LSB",
+   "min": -1.5,
+   "typ": 0.87,
+   "max": 1.5
+  },
+  {
+   "symbol": "OSER",
+   "unit": "LSB",
+   "min": -1.95,
+   "typ": 0.87,
+   "max": 1.95
+  },
+  {
+   "symbol": "GER",
+   "unit": "LSB",
+   "min": -1.0,
+   "typ": 0.06,
+   "max": 1.0
+  },
+  {
+   "symbol": "THD",
+   "unit": "dB",
+   "min": null,
+   "typ": -76,
+   "max": null
+  },
+  {
+   "symbol": "SINAD",
+   "unit": "dB",
+   "min": null,
+   "typ": 61,
+   "max": null
+  },
+  {
+   "symbol": "SFDR",
+   "unit": "dB",
+   "min": null,
+   "typ": 78,
+   "max": null
+  },
+  {
+   "symbol": "VOH",
+   "unit": "V",
+   "min": 4.1,
+   "typ": null,
+   "max": null
+  },
+  {
+   "symbol": "VOL",
+   "unit": "V",
+   "min": null,
+   "typ": null,
+   "max": 0.4
+  },
+  {
+   "symbol": "ILI",
+   "unit": "µA",
+   "min": -10,
+   "typ": null,
+   "max": 10
+  },
+  {
+   "symbol": "ILO",
+   "unit": "µA",
+   "min": -10,
+   "typ": null,
+   "max": 10
+  },
+  {
+   "symbol": "fSCLK",
+   "unit": "MHz",
+   "min": null,
+   "typ": null,
+   "max": 3.6
+  },
+  {
+   "symbol": "fSCLK",
+   "unit": "MHz",
+   "min": null,
+   "typ": null,
+   "max": 1.35
+  },
+  {
+   "symbol": "tHI",
+   "unit": "ns",
+   "min": 125,
+   "typ": null,
+   "max": null
+  },
+  {
+   "symbol": "tLO",
+   "unit": "ns",
+   "min": 125,
+   "typ": null,
+   "max": null
+  },
+  {
+   "symbol": "tSUCS",
+   "unit": "ns",
+   "min": 100,
+   "typ": null,
+   "max": null
+  },
+  {
+   "symbol": "tCSD",
+   "unit": "ns",
+   "min": null,
+   "typ": null,
+   "max": 0
+  },
+  {
+   "symbol": "tSU",
+   "unit": "ns",
+   "min": 50,
+   "typ": null,
+   "max": null
+  },
+  {
+   "symbol": "tHD",
+   "unit": "ns",
+   "min": 50,
+   "typ": null,
+   "max": null
+  },
+  {
+   "symbol": "tDO",
+   "unit": "ns",
+   "min": null,
+   "typ": null,
+   "max": 125
+  },
+  {
+   "symbol": "tDO",
+   "unit": "ns",
+   "min": null,
+   "typ": null,
+   "max": 200
+  },
+  {
+   "symbol": "tEN",
+   "unit": "ns",
+   "min": null,
+   "typ": null,
+   "max": 125
+  },
+  {
+   "symbol": "tEN",
+   "unit": "ns",
+   "min": null,
+   "typ": null,
+   "max": 200
+  },
+  {
+   "symbol": "tDIS",
+   "unit": "ns",
+   "min": null,
+   "typ": null,
+   "max": 100
+  },
+  {
+   "symbol": "tCSH",
+   "unit": "ns",
+   "min": 270,
+   "typ": null,
+   "max": null
+  },
+  {
+   "symbol": "tR",
+   "unit": "ns",
+   "min": null,
+   "typ": null,
+   "max": 100
+  },
+  {
+   "symbol": "tF",
+   "unit": "ns",
+   "min": null,
+   "typ": null,
+   "max": 100
+  }
+ ]
+}

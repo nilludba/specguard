@@ -1,0 +1,262 @@
+{
+ "part": "AD8605",
+ "source": "https://www.analog.com/media/en/technical-documentation/data-sheets/ad8605_8606_8608.pdf",
+ "pages": [
+  4
+ ],
+ "note": "HELD-OUT v4: labeled from poppler pdftotext -layout before SpecGuard was ever run on this datasheet; labels committed before the first run. Rows with no printed symbol, compound symbols, and limits given as an expression (e.g. 0.7 VDD) or as text ('<1') are not labeled. '±x' in a Min/Max column is min -x, max x; in Typ it is x. Analog Devices op-amp: the symbol sits on a header row and the values on the sub-rows below it; each sub-row is labeled with that symbol.",
+ "parameters": [
+  {
+   "symbol": "VOS",
+   "unit": "µV",
+   "min": null,
+   "typ": 20,
+   "max": 65
+  },
+  {
+   "symbol": "VOS",
+   "unit": "µV",
+   "min": null,
+   "typ": 20,
+   "max": 75
+  },
+  {
+   "symbol": "VOS",
+   "unit": "µV",
+   "min": null,
+   "typ": 80,
+   "max": 300
+  },
+  {
+   "symbol": "VOS",
+   "unit": "µV",
+   "min": null,
+   "typ": null,
+   "max": 750
+  },
+  {
+   "symbol": "IB",
+   "unit": "pA",
+   "min": null,
+   "typ": 0.2,
+   "max": 1
+  },
+  {
+   "symbol": "IB",
+   "unit": "pA",
+   "min": null,
+   "typ": null,
+   "max": 50
+  },
+  {
+   "symbol": "IB",
+   "unit": "pA",
+   "min": null,
+   "typ": null,
+   "max": 250
+  },
+  {
+   "symbol": "IB",
+   "unit": "pA",
+   "min": null,
+   "typ": null,
+   "max": 100
+  },
+  {
+   "symbol": "IB",
+   "unit": "pA",
+   "min": null,
+   "typ": null,
+   "max": 300
+  },
+  {
+   "symbol": "IOS",
+   "unit": "pA",
+   "min": null,
+   "typ": 0.1,
+   "max": 0.5
+  },
+  {
+   "symbol": "IOS",
+   "unit": "pA",
+   "min": null,
+   "typ": null,
+   "max": 20
+  },
+  {
+   "symbol": "IOS",
+   "unit": "pA",
+   "min": null,
+   "typ": null,
+   "max": 75
+  },
+  {
+   "symbol": "CMRR",
+   "unit": "dB",
+   "min": 85,
+   "typ": 100,
+   "max": null
+  },
+  {
+   "symbol": "CMRR",
+   "unit": "dB",
+   "min": 75,
+   "typ": 90,
+   "max": null
+  },
+  {
+   "symbol": "AVO",
+   "unit": "V/mV",
+   "min": 300,
+   "typ": 1000,
+   "max": null
+  },
+  {
+   "symbol": "ΔVOS/ΔT",
+   "unit": "µV/°C",
+   "min": null,
+   "typ": 1,
+   "max": 4.5
+  },
+  {
+   "symbol": "ΔVOS/ΔT",
+   "unit": "µV/°C",
+   "min": null,
+   "typ": 1.5,
+   "max": 6.0
+  },
+  {
+   "symbol": "CCOM",
+   "unit": "pF",
+   "min": null,
+   "typ": 8.8,
+   "max": null
+  },
+  {
+   "symbol": "CDIFF",
+   "unit": "pF",
+   "min": null,
+   "typ": 2.6,
+   "max": null
+  },
+  {
+   "symbol": "VOH",
+   "unit": "V",
+   "min": 4.96,
+   "typ": 4.98,
+   "max": null
+  },
+  {
+   "symbol": "VOH",
+   "unit": "V",
+   "min": 4.7,
+   "typ": 4.79,
+   "max": null
+  },
+  {
+   "symbol": "VOH",
+   "unit": "V",
+   "min": 4.6,
+   "typ": null,
+   "max": null
+  },
+  {
+   "symbol": "VOL",
+   "unit": "mV",
+   "min": null,
+   "typ": 20,
+   "max": 40
+  },
+  {
+   "symbol": "VOL",
+   "unit": "mV",
+   "min": null,
+   "typ": 170,
+   "max": 210
+  },
+  {
+   "symbol": "VOL",
+   "unit": "mV",
+   "min": null,
+   "typ": null,
+   "max": 290
+  },
+  {
+   "symbol": "IOUT",
+   "unit": "mA",
+   "min": null,
+   "typ": 80,
+   "max": null
+  },
+  {
+   "symbol": "ZOUT",
+   "unit": "Ω",
+   "min": null,
+   "typ": 1,
+   "max": null
+  },
+  {
+   "symbol": "PSRR",
+   "unit": "dB",
+   "min": 80,
+   "typ": 95,
+   "max": null
+  },
+  {
+   "symbol": "PSRR",
+   "unit": "dB",
+   "min": 75,
+   "typ": 92,
+   "max": null
+  },
+  {
+   "symbol": "PSRR",
+   "unit": "dB",
+   "min": 77,
+   "typ": 92,
+   "max": null
+  },
+  {
+   "symbol": "PSRR",
+   "unit": "dB",
+   "min": 70,
+   "typ": 90,
+   "max": null
+  },
+  {
+   "symbol": "ISY",
+   "unit": "mA",
+   "min": null,
+   "typ": 1,
+   "max": 1.2
+  },
+  {
+   "symbol": "ISY",
+   "unit": "mA",
+   "min": null,
+   "typ": null,
+   "max": 1.4
+  },
+  {
+   "symbol": "SR",
+   "unit": "V/µs",
+   "min": null,
+   "typ": 5,
+   "max": null
+  },
+  {
+   "symbol": "GBP",
+   "unit": "MHz",
+   "min": null,
+   "typ": 10,
+   "max": null
+  },
+  {
+   "symbol": "ΦM",
+   "unit": "Degrees",
+   "min": null,
+   "typ": 65,
+   "max": null
+  }
+ ]
+}
