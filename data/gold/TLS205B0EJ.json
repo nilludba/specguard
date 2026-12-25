@@ -6,7 +6,7 @@
   7,
   8
  ],
- "note": "HELD-OUT v4: labeled from poppler pdftotext -layout before SpecGuard was ever run on this datasheet; labels committed before the first run. Rows with no printed symbol, compound symbols, and limits given as an expression (e.g. 0.7 VDD) or as text ('<1') are not labeled. '±x' in a Min/Max column is min -x, max x; in Typ it is x. Infineon LDO voltage regulator.",
+ "note": "Former held-out set v4 (2026-12-25): labeled from poppler pdftotext -layout before SpecGuard was ever run on this datasheet; labels committed before the first run. Rows with no printed symbol, compound symbols, and limits given as an expression (e.g. 0.7 VDD) or as text ('<1') are not labeled. '±x' in a Min/Max column is min -x, max x; in Typ it is x. Infineon LDO voltage regulator. First blind result: 6/22, 0 verified-but-wrong. Used for fixing since, so now development data.",
  "parameters": [
   {
    "symbol": "VI",

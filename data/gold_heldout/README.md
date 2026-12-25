@@ -13,3 +13,6 @@ Held-out v2 (2026-12-25, Vishay SiR622DP, Toshiba TPH1R306PL, onsemi NTTFS5826NL
 Held-out v3 (2026-12-25, sensors: Infineon TLE4964-1M, Allegro ACS712, TI TMP117, 79 values at the time):
 71/79 correct (90%), 11 wrong values marked verified as scored; 3 of those were correct values missing from my
 labels, so 8 real. Now in `data/gold/`.
+
+Held-out v4 (2026-12-25, Microchip MCP3008 ADC, Analog Devices AD8605 op-amp, Infineon TLS205B0EJ LDO, 91 values):
+6/91 correct (7%), 8 wrong values marked verified. Now in `data/gold/`.

@@ -143,3 +143,23 @@ corrected and the mistake noted in the gold file. Real count: 8.
 
 **Lesson:** three blind runs, three sets of new failure modes. The development score
 will always look good; the next blind run is what shows the real state.
+
+## 2026-12-25 – Day 3, night: held-out v4, the worst run
+
+Microchip MCP3008 (ADC), Analog Devices AD8605 (op-amp), Infineon TLS205B0EJ (LDO).
+Blind run: **6/91 correct (7%), 8 wrong values marked verified.**
+
+**Why so bad:** the extractor assumed every table has ruling lines. Analog Devices draws
+its tables with shaded rectangles only, so no table was found at all. Microchip calls the
+symbol column `Sym`, so the "first word is the symbol" fallback produced `Low`, `Pin`,
+`CS`, all marked verified. The Infineon LDO prints each row as its own small table.
+
+**What I built:** `text_tables.py`, a second reader that works from text positions: find
+the header line, group characters into lines, cut columns at the header words. Two bugs
+in it before it worked: column cuts at header centres sent condition text into the
+Symbol column, and stripping a trailing "s" (for "Units") broke "Conditions".
+
+**After fixes:** v4 84/91, development 652/677 on 24 datasheets, both 0 verified-but-wrong.
+
+**Lesson:** the biggest gaps were not in the details but in an assumption ("tables have
+lines") that held for the first 21 datasheets and failed on the 22nd.

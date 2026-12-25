@@ -22,6 +22,7 @@ testable on its own and easy to replace (e.g. a different extractor for TI layou
 | `verify.py` | `Parameter` | same, with `issues` | sanity checks |
 | `db.py` | `list[Parameter]` | rows in SQLite | store, query |
 | `check.py` | CSV + DB | `list[Result]` | compare values with limits |
+| `text_tables.py` | page | `list[Parameter]` | fallback for tables without ruling lines |
 | `select.py` | constraints | qualifying parts | worst-case part selection |
 | `llm.py` | page text | `list[Parameter]` | fallback, grounded, always needs_review |
 | `evaluate.py` | predictions + gold | precision/recall | measure quality |
@@ -141,6 +142,9 @@ Found while running on Infineon BSC014N06NS, each now handled in code:
 
 Held-out v1 showed the gap: development 241/241, held-out 68/114 with 15
 verified-but-wrong. Held-out v2 (three new manufacturers): 89/141, 4 verified-but-wrong.
+
+Held-out v4 (ADC, op-amp, LDO): 6/91, 8 verified-but-wrong: Analog Devices tables have no
+ruling lines, which led to the text-position reader.
 
 Held-out v3 (sensors): 71/79, 11 verified-but-wrong as scored (8 real; 3 were label
 omissions of mine).

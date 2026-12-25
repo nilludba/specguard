@@ -4,7 +4,7 @@
  "pages": [
   4
  ],
- "note": "HELD-OUT v4: labeled from poppler pdftotext -layout before SpecGuard was ever run on this datasheet; labels committed before the first run. Rows with no printed symbol, compound symbols, and limits given as an expression (e.g. 0.7 VDD) or as text ('<1') are not labeled. '±x' in a Min/Max column is min -x, max x; in Typ it is x. Analog Devices op-amp: the symbol sits on a header row and the values on the sub-rows below it; each sub-row is labeled with that symbol.",
+ "note": "Former held-out set v4 (2026-12-25): labeled from poppler pdftotext -layout before SpecGuard was ever run on this datasheet; labels committed before the first run. Rows with no printed symbol, compound symbols, and limits given as an expression (e.g. 0.7 VDD) or as text ('<1') are not labeled. '±x' in a Min/Max column is min -x, max x; in Typ it is x. Analog Devices op-amp: the symbol sits on a header row and the values on the sub-rows below it; each sub-row is labeled with that symbol. First blind result: 0/36 (no table found). Used for fixing since, so now development data.",
  "parameters": [
   {
    "symbol": "VOS",
