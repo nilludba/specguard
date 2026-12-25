@@ -19,10 +19,11 @@ import pdfplumber
 
 from .models import Parameter
 from .units import PREFIXES, clean_text, parse_number, parse_unit
+from .text_tables import extract_text_table
 from .verify import verify
 
 HEADER_KEYWORDS = {
-    "symbol": ("symbol",),
+    "symbol": ("symbol", "sym"),  # Microchip: 'Sym'
     "min": ("min",),
     "typ": ("typ",),
     "max": ("max",),
@@ -85,7 +86,8 @@ def _align_to_data(table, cols: dict[str, int], n_header: int) -> dict[str, int]
 def _header_centres(table, cols: dict[str, int], n_header: int) -> dict[str, float]:
     out = {}
     for key, col in cols.items():
-        hdr = next((r.cells[col] for r in table.rows[:n_header] if r.cells[col]), None)
+        # lowest header row first: 'Min.' sits under a merged 'Values' cell that spans all three
+        hdr = next((r.cells[col] for r in reversed(table.rows[:n_header]) if r.cells[col]), None)
         if hdr:
             out[key] = (hdr[0] + hdr[2]) / 2
     return out
@@ -196,7 +198,7 @@ def _first_word_symbol(chars: list[dict]) -> tuple[str, str]:
     symbol: a capitalised word ('Programming') or a long lowercase word is a name, not a symbol."""
     text = " ".join(text_with_subscripts(chars))
     first, _, rest = text.partition(" ")
-    if re.fullmatch(r"[A-Z][a-z]{3,}.*|[a-z]{5,}", first):
+    if re.fullmatch(r"[A-Z][a-z]{2,}.*|[a-z]{5,}", first):  # 'Low', 'Pin', 'Programming' are words
         return "", text
     return first, rest
 
@@ -310,6 +312,7 @@ def extract(pdf_path: str, part: str) -> list[Parameter]:
     params: list[Parameter] = []
     with pdfplumber.open(pdf_path) as pdf:
         for page_no, page in enumerate(pdf.pages, start=1):
+            before = len(params)
             last = None  # (cols, column count, header x centres) of the last parameter table
             for table in page.find_tables():
                 rows = [[clean_text(c) for c in r] for r in table.extract()]
@@ -343,6 +346,8 @@ def extract(pdf_path: str, part: str) -> list[Parameter]:
                 for row_idx in range(n_header, len(rows)):
                     params += _row_to_params(page, table, rows, row_idx, cols, n_header,
                                              part, page_no, prev, table_issues)
+            if len(params) == before:  # no table with lines found anything: try text positions
+                params += extract_text_table(page, part, page_no)
     return [verify(p) for p in params]
 
 
@@ -419,8 +424,10 @@ def _row_to_params(page, table, rows, row_idx, cols, n_header, part, page_no, pr
             if not _merged_from_above(table, row_idx, 0):
                 row_issues.append("no symbol printed; symbol of the row above used")
     symbol = re.sub(r"\s+", "", symbol)
-    if m := re.fullmatch(r"([A-Z][A-Za-z]*),([A-Z][A-Za-z]*)", symbol):
-        # 'TJ, Tstg': two symbols share one row. A lowercase part ('ID,pulse') is a subscript.
+    m = re.fullmatch(r"([A-Z][A-Za-z]*),([A-Z][A-Za-z]*)", symbol)
+    if m and m.group(1)[0] == m.group(2)[0]:
+        # 'TJ, Tstg': two symbols of the same kind share one row. 'VESD,HBM' is one symbol with a
+        # subscript, and a lowercase part ('ID,pulse') is a subscript too.
         symbol, extra_symbols = m.group(1), [m.group(2), *extra_symbols]
     if "(cid:" in symbol + unit_text(row, cols):
         # pdfplumber writes '(cid:N)' for a glyph the font does not map to Unicode
